@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞指数関数、対数関数
+    </div>
+    <h2>逆写像</h2>
+    <img src="image06.png" width="300px">
+    <div>
+        　写像\(f:A\to B\)について、任意の\(b\)に対応する\(f(a)=b\)となる\(a\)がただ１つだけ定まるような写像を全単射といいます。この矢印の帰り道もまた写像となります。これを写像\(f^{-1}:B\to A\)と定義して逆写像と呼びます。全単射\(f\)とその逆写像\(f^{-1}\)について、
+        \[f(f^{-1}(x))=f^{-1}(f(x))=x\]
+        が成立します。これは全単射を表す矢印と逆向きの矢印で行って帰ってくるだけなので、\(f^{-1}\circ f:x\mapsto x\)は何も変えないという写像となります。
+    </div>
+    <img src="image05.png" width="300px">
+    <div>
+        　帰り道が無い写像(全射でない。)や、帰り道が２つある(単射でない。)\(f\)はいずれも写像ではありますが、全単射でないので逆写像\(f^{-1}\)が定義できません。例として写像\(f:\mathbb{R}\to\mathbb{R}\)を
+        \[f(x)=x^2\]
+        によって定義します。全射ではありませんが、終域を\([0,\infty)\)とすることで、写像\(f:\mathbb{R}\to[0,\infty)\)は全射となります。しかし単射ではありません。始域を\([0,\infty)\)にしぼることで、全単射となります。写像\(f:[0,\infty)\to[0,\infty)\)は逆写像
+        \[f^{-1}(x)=\sqrt{x}\]
+        を定義できます。
+    </div>
+    <h2>指数関数、対数関数</h2>
+    <div>
+        \(a\gt0,a\neq0\)について、
+        \[f(x)=a^x\]
+        を指数関数といいます。\(a\)のことを指数関数の底と呼びます。
+    </div>
+    <img src="image07.png" width="300px">
+    <div>
+        　上のグラフは底が\(2\)の指数関数です。\(y=2^\alpha\)に対応する\(x=\alpha\)が１つに定まる為、全単射です。つまり逆写像を定義できます。逆写像\(f^{-1}:2^\alpha\mapsto\alpha\)を対数関数と呼びます。一般に底が\(a\)の対数関数を
+        \[f^{-1}(x)=\log_ax\]
+        と表します。ただし\(x\gt0\)です。対数の計算方法をいくつか紹介します。
+        \[a^{\log_ax}=x\]
+        これは逆写像の性質ですね。指数関数に対して対数関数は逆写像なので、行って帰ってくるという感じです。ではこの関係式を2つ掛けてみましょう。ただし\(y\gt0\)
+        \[a^{\log_ax}a^{\log_ay}=xy\]
+        \[a^{\log_ax+\log_ay}=a^{\log_axy}\]
+        この式の指数部分だけを比較すると、
+        \[\log_ax+\log_ay=\log_axy\]
+        底が同じであれば、対数の足し算は対数の中身の掛け算となります。\(k\in\mathbb{R}\)について、
+        \[a^{k\log_ax^n}=(a^{\log_ax})^k=x^k=a^{\log_ax^k}\]
+        この式の指数部分だけを比較して、
+        \[k\log_ax=\log_ax^k\]
+        対数の実数倍は、対数の中身の実数倍に等しいです。これを用いると、
+        \[\log_ax-\log_ay=\log_ax+\log_ay^{-1}=\log_a\frac{x}{y}\]
+        こちらもよく使う公式です。
+    </div>
+    <h2>底の変換</h2>
+    <div>
+        　指数や対数は底が一致していないと計算がしずらいです。そこで底を変換する方法を説明します。\(b\neq0,b\gt0\)について、
+        \[a^x=(b^{\log_ba})^x=b^{x\log_b a}\]
+        \(a\)を底とする指数から\(b\)を底とする指数にすることができました。
+        \[\log_ax=\log_ab^{\log_bx}=\log_ab(\log_bx)\]
+        \(a\)を底とする対数から\(b\)を底とする対数に変えることができました。
+        \[\log_bx=\frac{\log_ax}{\log_ab}\]
+        の方が教科書っぽい書き方かもしれません。
+    </div>
+</body>
+</html>

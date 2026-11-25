@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞初等関数の微分その１
+    </div>
+    <h2>ネイピア数</h2>
+    <div>
+        \[e=\lim_{t\to\infty}\left(1+\frac{1}{t}\right)^t\]
+        \(h=\frac{1}{t}\)とすれば、
+        \[e=\lim_{h\to0}\left(1+h\right)^{\frac{1}{h}}\]
+        この極限をネイピア数\(e\)と定義します。\(1\)より大きい数をかけ続ければ無限に大きくなりそうですが、カッコ\(()\)の中も\(1\)に近づいていきます。\(1\)は何回掛けても\(1\)です。\(E(t)=(1+1/t)^t\)電卓で計算すると、
+        \[E(1)=2,\ E(10)=2.5937\cdots\]
+        \[E(100)=2.7048\cdots,\ E(1000)=2.7169\cdots\]
+        この極限は実は\(2.7\)くらいになります。今はこの極限がどこまでも大きくならず、収束するものとして話を進めます。
+    </div>
+    <h2>対数関数の微分</h2>
+    <div>
+        　\[\frac{d}{dx}\log_ax=\lim_{t\to0}\frac{\log_a(x+t)-\log x}{t}=\lim_{t\to0}\frac{1}{x}\log_a\left(1+\frac{x}{t}\right)^{\frac{x}{t}}\]
+        \(t/x=h\)とすれば、\(t\to0\)ならば、\(h\to0\)なので、
+        \[=\lim_{h\to0}\frac{1}{x}\log_a(1+h)^{1/h}=\frac{\log_ae}{x}\]
+        底が\(e\)の対数を自然対数といい\(\ln\)と表します。
+        \[\ln x=\log_e x\]
+        自然対数\(\ln x\)の微分は、
+        \[\frac{d}{dx}\ln x=\frac{\log_ee}{x}=\frac{1}{x}\]
+        となります。
+    </div>
+    <h2>和の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、
+        \[\frac{d}{dx}\{f(x)+g(x)\}=\lim_{h\to0}\frac{\{f(x+h)+g(x+h)\}-\{f(x)+g(x)\}}{h}\]
+        \[=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]
+        \[=\frac{d}{dx}f(x)+\frac{d}{dx}g(x)\]
+        写像の和の微分は、それぞれの写像の微分の和になります。
+    </div>
+    <h2>積の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、関数\(f(x)g(x)\)の微分は、
+        \[\frac{d}{dx}(f(x)g(x))=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h}\]
+        \[=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x+h)g(x)}{h}\]
+        \[+\lim_{h\to0}\frac{f(x+h)g(x)-f(x)g(x)}{h}\]
+        \[=\lim_{h\to0}f(x+h)\frac{g(x+h)-g(x)}{h}+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}g(x)\]
+        \[\frac{d}{dx}(f(x)g(x))=\frac{df(x)}{dx}g(x)+f(x)\frac{dg(x)}{dx}\]
+        となります。特に\(g(x)=k\)が定数の場合、
+        \[\frac{dg(x)}{dx}=\lim_{h\to0}\frac{k-k}{h}=\lim_{h\to0}\frac{0}{h}=0\]
+        なので、
+        \[\frac{d}{dx}(kf(x))=k\frac{d}{dx}f(x)+f(x)\cdot0=k\frac{d}{dx}f(x)\]
+        となります。
+    </div>
+    <h2>合成写像の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、合成写像
+        \[f\circ g(x)=f(g(x))\]
+        を\(x\)を変数とする関数と見ます。合成写像の微分は、
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{h}\]
+        と表せますね。十分に小さい\(h\)について、\(g(x+h)-g(x)\neq0\)の場合に限り
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\frac{g(x+h)-g(x)}{h}\]
+        と式変形します。\(g:\mathbb{R}\to\mathbb{R}\)は\(C^1\)級写像なので、\(g(x+h)-g(x)=t\)と置けば、\(h\to0\)の時\(t\to0\)となります。\(t\)が\(0\)に近づかなければ、極限\((g(x+h)-g(x))/h\)が発散するため、\(C^1\)級ではありません。
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h,t\to0}\frac{f(g(x)+t)-f(g(x))}{t}\frac{g(x+h)-g(x)}{h}\]
+        \[\frac{d}{dx}f\circ g(x)=\frac{df(g)}{dg}\frac{dg(x)}{dx}\]
+        合成関数\(f\circ g:\mathbb{R}\to\mathbb{R}\)の微分は、\(g(x)\)を変数とする関数\(f(g)\)の微分と、\(x\)を変数とする関数\(g(x)\)の微分の積で表されます。
+    </div>
+    <h2>逆写像の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の全単射である写像\(f:x\mapsto y\)について、十分に小さい\(t\)について、\(f^{-1}(y+t)-f^{-1}(y)\neq0\)の場合に限り
+        \[\frac{d}{dy}f^{-1}(y)=\lim_{t\to0}\frac{f^{-1}(y+t)-f^{-1}(y)}{t}=\lim_{t\to0}\frac{1}{\frac{t}{f^{-1}(y+t)-f^{-1}(y)}}\]
+        と式変形できます。\(f(x+h)=y+t\)となる\(h\)を考えます。\(y=f(x)\)であるから
+        \[f^{-1}(y+t)-f^{-1}(y)=f^{-1}(f(x+h))-f^{-1}(f(x))=h\]
+        \[t=f(x+h)-y=f(x+h)-f(x)\]
+        となります。\(t\to0\)の極限で、\(y+t\to f(x)\)になるので、\(y+t=f(x+h)\to f(x)\)つまり\(h\to0\)だから、
+        \[\frac{d}{dy}f^{-1}(y)=\lim_{h\to0}\frac{1}{\frac{f(x+h)-f(x)}{h}}\]
+        \[\frac{d}{dy}f^{-1}(y)=\frac{1}{\frac{df(x)}{dx}}\]
+        逆写像の微分は、元の写像の微分の逆数となります。
+    </div>
+    <h2>指数関数の微分</h2>
+    <div>
+        指数関数は対数関数の逆写像なので、
+        \[\frac{d}{dx}a^x=\frac{1}{\frac{d}{dy}\log_ay}=\frac{1}{\frac{\log_ae}{y}}=\frac{a^x}{\log_ae}\]
+        自然対数の場合は、
+        \[\frac{d}{dx}e^x=e^x\]
+        なんと微分しても元の自然対数に戻ります。
+    </div>
+    <h2>べき関数の微分</h2>
+    <div>
+        　実数\(a,x\)について、ただし\(x\gt0\)です。べき関数\(x^a\)の自然対数を取ります。
+        \[\ln x^a=a\ln x\]
+        両辺を\(x\)で微分します。ただし、左辺は\(x^a\)を変数とする対数関数とべき関数\(x^a\)の合成写像と見て合成関数の微分を使います。
+        \[\frac{d(\ln x^a)}{d(x^a)}\frac{dx^a}{dx}=a\frac{d\ln x}{dx}\]
+        \[\frac{1}{x^a}\frac{dx^a}{dx}=a\frac{1}{x}\]
+        \[\frac{d}{dx}x^a=ax^{a-1}\]
+        よく見る公式ですね。
+    </div>
+</body>
+</html>

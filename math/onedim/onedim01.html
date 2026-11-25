@@ -8,7 +8,7 @@
 </head>
 <body>
     <div>
-        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/index.html">ニュートン力学</a>＞位置ベクトル、速度ベクトル
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞微分の定義
     </div>
     <h1>微分の定義</h1>
     <h2>写像</h2>
@@ -31,7 +31,7 @@
     <h2>微分の定義</h2>
     <div>
         　写像\(f:\mathbb{R}\to\mathbb{R}\)(実数\(\mathbb{R}\)上の値を定めると、\(\mathbb{R}\)上の値が1つ決まる。)について微分を
-        \[\frac{df}{dx}(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\]
+        \[\frac{df}{dx}(x)=\frac{d}{dx}f(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\]
         と定義します。\(\lim\)は極限を表す記号で\(h\)を\(0\)に近づけるという意味です。
     </div>
     <img src="image03.png" width="350px">
@@ -40,10 +40,11 @@
         は点\((x,f(x))\)と点\((x+h,f(x+h))\)の2点を通る直線の傾きとなります。\(h\to0\)で2点は\((x,f(x))\)で重なります。つまり微分とは、グラフ\(y=f(x)\)における点\((x,f(x))\)で接する直線の傾きを表します。
     </div>
     <h2>微分できない写像</h2>
+    <img src="image04.png" width="350px">
     <div>
-        　\[y=|x|=\begin{cases}-x&x\lt 0\\
+        \[y=|x|=\begin{cases}-x&x\lt 0\\
         x&0\le x\end{cases}\]
-        \(x=0\)で尖っている関数です。グラフ\(y=f(x)\)上の\(0,0\)には複数の接線が引けてしまい、１つに定まりません。
+        \(x=0\)で尖っている関数です。グラフ\(y=f(x)\)上の\((0,0)\)には複数の接線が引けてしまい、１つに定まりません。
         \[\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}\]
         \(h\gt0\)から\(0\)に近づけるか、\(h\lt0\)から\(0\)に近づけるかで、\(\pm1\)のどちらかになってしまい微分が１つに定まりません。
         \[y=|x|=\begin{cases}0&x\lt 0\\
@@ -54,6 +55,26 @@
         \[\frac{f(0+h)-f(0)}{h}=\frac{1-0}{h}=\frac{1}{h}\to-\infty\]
         \(h\)を0に近づけていくと、負の方向にいくらでも小さくなっていきます。このように尖っているグラフやちぎれているグラフとなる写像\(f:\mathbb{R}\to\mathbb{R}\)では微分を定義できません。
     </div>
-    <img src="image04.png" width="350px">
+    <h2>微分の定義(再考)</h2>
+    <div>
+        　先ほどのようにを定義できない写像があるので、それを踏まえてもう一度微分を定義してみましょう。写像\(f:\mathbb{R}\to\mathbb{R}\)(実数\(\mathbb{R}\)上の値を定めると、\(\mathbb{R}\)上の値が1つ決まる。)について極限
+        \[\frac{df}{dx}(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\]
+        がただ1つに定まるとき、\(\frac{df}{dx}(a)\)を\(x=a\)における微分係数と定義します。微分係数\(\frac{df}{dx}(a)\)を求める操作を微分と呼びます。
+        \[f(x)=\begin{cases}-x^2&x\lt 0\\
+        x^2&0\le x\end{cases}\]
+        は\(x=0\)において\(h\gt0\)の場合、
+        \[\frac{df}{dx}(0)=\lim_{h\to0}\frac{(0+h)^2-0}{h}=\lim_{h\to0}h=0\]
+        \(h\lt0\)の場合も
+        \[\frac{df}{dx}(0)=\lim_{h\to0}\frac{-(0+h)^2-0}{h}=\lim_{h\to0}(-h)=0\]
+        となり微分可能です。\(x\gt0\)において、
+        \[\frac{df}{dx}(x)=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}=\lim_{h\to0}(2x+h)=2x\]
+        \(x\)が負の場合も計算して、
+        \[\frac{df}{dx}(x)=2|x|\]
+        \(\frac{df}{dx}=|x|\)は\(x=0\)において微分不可能です。このように1回だけ微分できる写像\(f:\mathbb{R}\to\mathbb{R}\)を\(C^1\)級写像といいます。微分の微分を
+        \[\frac{d}{dx}\left(\frac{d}{dx}f(x)\right)=\frac{d^2}{dx^2}f(x)\]
+        を2階微分と呼びます。2階微分がただ1つに定まるものを\(C^2\)級写像といいます。一般に
+        \[\underbrace{\frac{d}{dx}\cdots\frac{d}{dx}}_{r個}f(x)=\frac{d^r}{dx^r}f(x)\]
+        を\(r\)階微分といいます。\(1,2,\cdots,r\)階微分すべてが存在する写像\(f:\mathbb{R}\to\mathbb{R}\)を\(C^r\)級写像といいます。任意の\(n\)階微分可能な写像を\(C^\infty\)級写像またはなめらかな写像と呼びます。
+    </div>
 </body>
 </html>
