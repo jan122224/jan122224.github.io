@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/index.html">ニュートン力学</a>＞単振動
+    </div>
+    <div>
+        このページから初等関数の微積分を用いるため<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>のページも適宜読んでおきましょう。
+    </div>
+    <h2>フックの法則</h2>
+    <img src="image3.png" width="300px">
+    <div>
+        力が加わっていない状態で長さ\(L\)のばねの先に物体がついています。物体が摩擦などを受けずに\(x_0\)で静止している状態で、物体を引くと、引いた方向と逆向きに引いた距離に比例した力が働きます。これをフックの法則といいます。引いた距離を\(\varDelta x=x-x_0\)と表すことにすれば、
+        \[F=-k\varDelta x\]
+        これがフックの法則です。\(k\)はばね係数と呼ばれ太いばねなら大きい数に、細いばねなら小さい数になります。図の右側に引けば、\(\varDelta x\gt0\)であり左の方向に力がはたらくので、マイナスがついています。\(F=k\varDelta x\)ではないので注意しましょう。引いた距離の大きさを\(\varDelta x\)力の大きさを\(F\)と表すならマイナスはいりません。もちろん引きすぎれは、ばねが伸びきってしまいますし、ばねが切れてしまえばそもそもばねの復元力が働かない為、力の大きさ\(|F|\)はある程度小さい力である必要はあります。
+    </div>
+    <h2>単振動</h2>
+    <canvas id="canvas1"></canvas>
+    <div>
+        　ばねにつながれた物体の運動を考えます。ニュートン力学第2法則より物体に加わる力は、
+        \[m\frac{d^2}{dt^2}x(t)=-k(x-x_0)\]
+        です。計算をしやすくする工夫をしていきます。まずは、\(X=x-x_0\)とおきます。これは運動の中心を原点へ平行移動しただけで一般性を損ないません。
+        \[\frac{d^2}{dt^2}X=\frac{d^2}{dt^2}X-\frac{d^2}{dt^2}x_0=\frac{d^2}{dt^2}x\]
+        両辺を\(m\)で割って\(\omega=\sqrt{\frac{k}{m}}\)とします。
+        \[\frac{d^2X}{dt^2}+\omega^2X=0\]
+        文字を\(X,t,\omega\)の３つにできました。微分を含んだ方程式を微分方程式と呼び、基本的に目算となります。解となりそうな\(X\)を代入して方程式が成立すれば、それが解となります。例えば、\(X=\cos\omega t\)などです。
+        \[\frac{d^2\cos\omega t}{dt^2}+\omega^2\cos\omega t=-\omega^2\cos\omega t+\omega^2\cos\omega t=0\]
+        これを定数倍したものも解となります。\(X=C_1\cos\omega t\)
+        \[\frac{d^2C_1\cos\omega t}{dt^2}+\omega^2C_1\cos\omega t=-\omega^2C_1\cos\omega t+\omega^2C_1\cos\omega t=0\]
+        しかし、微分によって定数の情報が消えてしまうので、(あまり変な微分方程式でなければ、)
+        \[\frac{df(x)}{dx}=0,\ f(x)=C_1\]
+        \[\frac{d^2f(x)}{dx^2}=0,\ f(x)=C_1x+C_2\]
+        のように微分方程式の微分の一番大きい階数と定数の数は等しくなります。そこで解の形を\(X(t)=C_1\cos\omega t+C_2\sin\omega t\)と仮定します。
+        \[\frac{dX(t)}{dt}=\omega(-C_1\sin\omega t+C_2\cos\omega t)\]
+        \[\frac{d^2X(t)}{dt^2}=-\omega^2(C_1\cos\omega t+C_2\sin\omega t)=-\omega^2X\]
+        よってこれは単振動の解となっています。
+        \[B_1=\sqrt{C_1^2+C_2^2},\ \arctan B_2=\frac{C_1}{C_2}\]
+        となる\(B_1,B_2\)を新たな定数として
+        \[X(t)=\sqrt{C_1^2+C_2^2}\left(\frac{C_1\cos\omega t}{\sqrt{C_1^2+C_2^2}}+\frac{C_2\sin\omega t}{\sqrt{C_1^2+C_2^2}}\right)\]
+        \[X(t)=B_1(\cos B_2\cos\omega t+\sin B_2\sin\omega t)\]
+        加法定理より
+        \[X(t)=B_1\cos(\omega t+B_2)\]
+        このような\(X(t)\)も解となります。特定の\(t\)に対して、定数を確定させる情報を初期条件と呼びます。初期条件として\(X(0)=A\)まで引っ張って、静かに話したとします。話した瞬間の速度は0なので、\(\frac{dX}{dt}(0)=0\)では定数\(C_1,C_2\)を決めていきましょう。
+        \[X(0)=C_1\cos0+C_2\sin0=A\Rightarrow C_1=A\]
+        \[\frac{dX}{dt}(0)=\omega(-C_1\sin0+C_2\cos0)=0\Rightarrow C_2=0\]
+        以上から、\(X=A\cos\omega t\)となります。\(B_1,B_2\)も求めてみましょう。
+        \[X(0)=B_1\cos B_2=A\]
+        \[\frac{dX}{dt}(0)=-B_1\omega\sin B_2=0\]
+        \[(X(0))^2+\left(\frac{1}{\omega}\frac{dX(0)}{dt}\right)^2=B_1^2(\cos^2B_2+\sin^2 B_2)=A^2+0^2\]
+        \(B_1=A\)となります。これを\(X(0)\)に代入して、\(B_2=2\pi k(k\in\mathbb{Z})\)と分かるので、どちらの解でも\(X(t)=A\cos\omega t\)となりますね。\(X=x-x_0\)を戻すと、本当の解
+        \[x(t)=x_0+A\cos\omega t\]
+        が得られます。
+    </div>
+    <h2>別解</h2>
+    <div>
+        力学的エネルギー保存則
+        \[\frac{1}{2}m\left(\frac{dX}{dt}\right)^2+\frac{1}{2}kX^2=E\]
+        というものがあります。\(E\)は時間に依らない定数で、両辺を微分することで、
+        \[m\frac{dX}{dt}\frac{d^2X}{dt^2}+kX\frac{dX}{dt}=0\]
+        \[\frac{dX}{dt}\left(m\frac{d^2X}{dt^2}+kX\right)=0\]
+        速度\(\frac{dX}{dt}\)は常には0でないので、
+        \[m\frac{d^2X}{dt^2}=-kX\]
+        復元力がはたらく物体の運動方程式が得られます。次は力学的エネルギー保存則を用いた解法を見ていきます。力学的エネルギー保存則より
+        \[\left(\frac{dX}{dt}\right)^2+\omega^2X^2=\sqrt{2E}^2\]
+        \[\left(\frac{\frac{dX}{dt}}{\sqrt{2E}}\right)^2+\left(\frac{X}{\frac{\sqrt{2E}}{\omega}}\right)^2=1\]
+        これは、\(\frac{dX}{dt},X\)を変数とする座標平面で楕円を表す方程式であり、
+        \[\begin{cases}\frac{dX}{dt}=\sqrt{2E}\cos\phi\\X=\frac{\sqrt{2E}}{\omega}\sin\phi\end{cases}\]
+        と表すことができます。後は\(\phi(t)\)を求めていきましょう。2番目の式\(X\)を微分して、1番目の式と比較します。
+        \[\frac{d}{dt}X(t)=\frac{\sqrt{2E}}{\omega}\frac{d\phi}{dt}\cos\phi=\sqrt{2E}\cos\phi\]
+        \[\frac{\sqrt{2E}}{\omega}\left(\frac{d\phi}{dt}-\omega\right)=0\Rightarrow\frac{d\phi}{dt}=\omega\]
+        依って、\(\phi(t)=\omega t+\phi_0\)単振動の解は、
+        \[X(t)=\frac{\sqrt{2E}}{\omega}\cos(\omega t+\phi_0)\]
+        のように求めることもできます。
+    </div>
+    <script>
+        let arrow = (leng, x, y, theta) => {
+            cn.save();
+            cn.translate(x, y);
+            cn.rotate(theta);
+            
+            cn.beginPath();
+            cn.moveTo(5, 0);
+            cn.lineTo(5, leng);
+            cn.closePath();
+            cn.stroke();
+            
+            cn.beginPath();
+            cn.moveTo(5, 10 + leng);
+            cn.lineTo(0, leng);
+            cn.lineTo(10, leng);
+            cn.fill();
+            cn.restore();
+        };
+
+        let width = 300;
+        let height = 200;
+        let Xcentr = width/2;
+        let Ycenter = height/2;
+        let x = 0;
+        let dt = 50/1000;
+        let t = 0;
+        let sec =0;
+        let v = 0;
+        let omega = 2*Math.PI/5;
+        let canvas1 = document.getElementById("canvas1");
+        let cn = canvas1.getContext("2d");
+            canvas1.width = width;
+            canvas1.height = height;
+
+        let draw = () =>{
+            t = t+ dt
+            x = 100*Math.cos(omega*t);
+            cn.clearRect(0,0,width,height);
+
+            //物体
+            cn.beginPath();
+            cn.arc(Xcentr + x,Ycenter,10,2*Math.PI,0);
+            cn.fill();
+            //地面
+            cn.beginPath();
+            cn.moveTo(Xcentr-100,Ycenter+10);
+            cn.lineTo(Xcentr+100,Ycenter+10);
+            cn.stroke();
+            //文字
+            cn.font = "15px 'Alial'";
+            cn.fillText("O", Xcentr, Ycenter+30);
+            cn.fillText("A", Xcentr+100, Ycenter+30);
+            cn.fillText("-A", Xcentr-100, Ycenter+30);
+            cn.fillText("F=-kx",Xcentr + x/2, Ycenter-20);
+            //tを四捨五入
+            sec = t.toString().substring(0,3);
+            cn.fillText(sec,10,20);
+            //ベクトル
+            if (Math.sign(x) > 0){
+                arrow(x/2,Xcentr + x, Ycenter - 5,Math.PI/2);
+            } else {
+                arrow(-x/2,Xcentr + x, Ycenter + 5,-Math.PI/2);
+            };
+            
+                
+            if (t > 10) {
+                t = 0;
+            };
+        };
+        setInterval(draw, 50);
+    </script>
+</body>
+</html>
