@@ -8,93 +8,88 @@
 </head>
 <body>
     <div>
-        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞初等関数の微分その１
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞三角関数など
     </div>
-    <h2>ネイピア数</h2>
+    <h2>三角関数</h2>
     <div>
-        \[e=\lim_{t\to\infty}\left(1+\frac{1}{t}\right)^t\]
-        \(h=\frac{1}{t}\)とすれば、
-        \[e=\lim_{h\to0}\left(1+h\right)^{\frac{1}{h}}\]
-        この極限をネイピア数\(e\)と定義します。\(1\)より大きい数をかけ続ければ無限に大きくなりそうですが、カッコ\(()\)の中も\(1\)に近づいていきます。\(1\)は何回掛けても\(1\)です。\(E(t)=(1+1/t)^t\)電卓で計算すると、
-        \[E(1)=2,\ E(10)=2.5937\cdots\]
-        \[E(100)=2.7048\cdots,\ E(1000)=2.7169\cdots\]
-        この極限は実は\(2.7\)くらいになります。今はこの極限がどこまでも大きくならず、収束するものとして話を進めます。
+        三角関数\(\cos:\mathbb{R}\to\mathbb{R},\ \sin:\mathbb{R}\to\mathbb{R},\ \tan:\mathbb{R}\to\mathbb{R}\)を
+        \[\sin x=\sum_{k=1}^\infty(-1)^{k-1}\frac{x^{2k-1}}{(2k-1)!}=\frac{x}{1!}-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\]
+        \[\cos x=\sum_{k=0}^\infty(-1)^{k-1}\frac{x^{2k}}{(2k)!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\]
+        \(\cos x\neq0\)に限り
+        \[\tan x =\frac{\sin x}{\cos x}\]
+        によって定義します。\(\cos\)を余弦、\(\sin\)を正弦、\(\tan\)を接弦といいます。指数関数\(e^x\)はもともと実数から実数への写像でしたが、虚数単位\(i=\sqrt{-1}\)を用いた純虚数\(ix\)を代入してよいことにすると、
+        \[e^{ix}=1+\frac{x}{1!}i-\frac{x^2}{2!}-\frac{x^3}{3!}i+\frac{x^4}{4!}+\frac{x^5}{5!}i-\cdots\]
+        \[=\left(1-\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\right)+i\left(\frac{x}{1!}-\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\right)\]
+        \[e^{ix}=\cos x+i\sin x\]
+        このような式が得られます。これをオイラーの公式といいます。
     </div>
-    <h2>対数関数の微分</h2>
+    <h2>余弦、正弦の微分</h2>
     <div>
-        　\[\frac{d}{dx}\log_ax=\lim_{t\to0}\frac{\log_a(x+t)-\log x}{t}=\lim_{t\to0}\frac{1}{x}\log_a\left(1+\frac{x}{t}\right)^{\frac{x}{t}}\]
-        \(t/x=h\)とすれば、\(t\to0\)ならば、\(h\to0\)なので、
-        \[=\lim_{h\to0}\frac{1}{x}\log_a(1+h)^{1/h}=\frac{\log_ae}{x}\]
-        底が\(e\)の対数を自然対数といい\(\ln\)と表します。
-        \[\ln x=\log_e x\]
-        自然対数\(\ln x\)の微分は、
-        \[\frac{d}{dx}\ln x=\frac{\log_ee}{x}=\frac{1}{x}\]
+        では三角関数の微分を見てきましょう。余弦
+        \[\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\]
+        の微分は、
+        \[\frac{d}{dx}\cos x=-\frac{x}{1!}+\frac{x^3}{3!}-\frac{x^5}{5!}+\cdots=-\sin x\]
+        負の正弦になります。正弦
+        \[\sin x=\frac{x}{1!}-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\]
+        の微分は、
+        \[\frac{d}{dx}\sin x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots=\cos x\]
+        余弦となります。では三角関数を図形的な解釈をするためにちょっとだけ計算をしていきます。\(f(\theta)=\cos^2\theta+\sin\theta^2\)の微分を計算してみます。
+        \[\frac{d}{d\theta}f(\theta)=-2\cos\theta\sin\theta+2\sin\theta\cos\theta=0\]
+        \(f(\theta)\)は\(\theta\)に依らない定数ということになります。\(\theta=0\)の時\(f(0)=1^2+0^2=1\)なので、
+        \[\cos^2\theta+\sin^2\theta=1\]
+        が\(\theta\)に依らず常に成立します。点\(p(\cos\theta,\sin\theta)\)は\(xy\)平面上の原点を中心とする半径\(1\)の円周上の点であることが分かります。では\(\theta\)が何なのか見ていきましょう。位置ベクトルや速度について分からない方はこちらを見てください。(<a href="https://jan122224.github.io/phys/newton/newton01.html">位置ベクトル、速度ベクトル</a>)位置ベクトル\(\boldsymbol{r}(\theta)=(\cos\theta,\sin\theta)\)は円周上の点です。速度ベクトルは、
+        \[\boldsymbol{v}(\theta)=\frac{d\boldsymbol{r}(\theta)}{d\theta}=(-\sin\theta,\cos\theta)\]
+        位置ベクトル\(\boldsymbol{r}(\theta)\)の微分\(\boldsymbol{v}(\theta)\)が存在するので、\(\theta\)をなめらかに変化させると、飛び飛びの値を取ることなく点\(p(\cos\theta,\sin\theta)\)は、円周上を移動します。
+        \[\boldsymbol{r}(0)=(1,0),\ \boldsymbol{v}(0)=(0,1)\]
+        より\(\theta=0\)から\(\theta\)をなめらかに大きくしていくと点\(p\)は\(x\)軸と円周の交点にあり、速度ベクトル\(\boldsymbol{v}\)は\(y\)軸正の方向なので、点\(p\)は反時計回りに運動しますさらに
+        \[|\boldsymbol{v}(\theta)|=(-\sin\theta)^2+\cos^2\theta=1\]
+        なので、一定の速度で円周上を移動します。\(|\boldsymbol{v}(\theta)|=1\)から速さが\(1\)なので、\(\theta\)がそのまま進んだ距離になる為、\(\theta=2\pi\)のときちょうど\(p(0,1)\)に戻ってきて1周となります。三角関数を図にすると以下のようになります。
+    </div>
+    <img src="image08.png" width="300px">
+    <div>
+        　\(\cos x,\sin x\)は円周上の座標なのでこれらの絶対値(大きさ)１を超えません。\(\theta\)を正の方向に動かしましたが、負の方向にも動かせるので、
+        \[\cos:\mathbb{R}\to[-1,1],\ \sin:\mathbb{R}\to[-1,1]\]
         となります。
     </div>
-    <h2>和の微分</h2>
+    <img src="image09.png" width="300px">
     <div>
-        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、
-        \[\frac{d}{dx}\{f(x)+g(x)\}=\lim_{h\to0}\frac{\{f(x+h)+g(x+h)\}-\{f(x)+g(x)\}}{h}\]
-        \[=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]
-        \[=\frac{d}{dx}f(x)+\frac{d}{dx}g(x)\]
-        写像の和の微分は、それぞれの写像の微分の和になります。
+        　こちらが正弦と余弦のグラフとなります。この形はなんとなく覚えておきましょう。
+        \[\sin:\left[-\frac{\pi}{2},\frac{\pi}{2}\right]\to[-1,1]\]
+        \[\cos:\left[0,\pi\right]\to[-1,1]\]
+        などと定義域を縛ることで全単射にできます。これにより正弦と余弦の逆写像をそれぞれ\(\arcsin:[-1,1]\to\left[-\frac{\pi}{2},\frac{\pi}{2}\right],\ \arccos:[-1,1]\to[0,\pi]\)が定義されます。
     </div>
-    <h2>積の微分</h2>
+    <img src="image10.png" width="300px">
     <div>
-        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、関数\(f(x)g(x)\)の微分は、
-        \[\frac{d}{dx}(f(x)g(x))=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h}\]
-        \[=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x+h)g(x)}{h}\]
-        \[+\lim_{h\to0}\frac{f(x+h)g(x)-f(x)g(x)}{h}\]
-        \[=\lim_{h\to0}f(x+h)\frac{g(x+h)-g(x)}{h}+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}g(x)\]
-        \[\frac{d}{dx}(f(x)g(x))=\frac{df(x)}{dx}g(x)+f(x)\frac{dg(x)}{dx}\]
-        となります。特に\(g(x)=k\)が定数の場合、
-        \[\frac{dg(x)}{dx}=\lim_{h\to0}\frac{k-k}{h}=\lim_{h\to0}\frac{0}{h}=0\]
-        なので、
-        \[\frac{d}{dx}(kf(x))=k\frac{d}{dx}f(x)+f(x)\cdot0=k\frac{d}{dx}f(x)\]
-        となります。
-    </div>
-    <h2>合成写像の微分</h2>
-    <div>
-        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、合成写像
-        \[f\circ g(x)=f(g(x))\]
-        を\(x\)を変数とする関数と見ます。合成写像の微分は、
-        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{h}\]
-        と表せますね。十分に小さい\(h\)について、\(g(x+h)-g(x)\neq0\)の場合に限り
-        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\frac{g(x+h)-g(x)}{h}\]
-        と式変形します。\(g:\mathbb{R}\to\mathbb{R}\)は\(C^1\)級写像なので、\(g(x+h)-g(x)=t\)と置けば、\(h\to0\)の時\(t\to0\)となります。\(t\)が\(0\)に近づかなければ、極限\((g(x+h)-g(x))/h\)が発散するため、\(C^1\)級ではありません。
-        \[\frac{d}{dx}f\circ g(x)=\lim_{h,t\to0}\frac{f(g(x)+t)-f(g(x))}{t}\frac{g(x+h)-g(x)}{h}\]
-        \[\frac{d}{dx}f\circ g(x)=\frac{df(g)}{dg}\frac{dg(x)}{dx}\]
-        合成関数\(f\circ g:\mathbb{R}\to\mathbb{R}\)の微分は、\(g(x)\)を変数とする関数\(f(g)\)の微分と、\(x\)を変数とする関数\(g(x)\)の微分の積で表されます。
-    </div>
-    <h2>逆写像の微分</h2>
-    <div>
-        　少なくとも\(C^1\)級の全単射である写像\(f:x\mapsto y\)について、十分に小さい\(t\)について、\(f^{-1}(y+t)-f^{-1}(y)\neq0\)の場合に限り
-        \[\frac{d}{dy}f^{-1}(y)=\lim_{t\to0}\frac{f^{-1}(y+t)-f^{-1}(y)}{t}=\lim_{t\to0}\frac{1}{\frac{t}{f^{-1}(y+t)-f^{-1}(y)}}\]
-        と式変形できます。\(f(x+h)=y+t\)となる\(h\)を考えます。\(y=f(x)\)であるから
-        \[f^{-1}(y+t)-f^{-1}(y)=f^{-1}(f(x+h))-f^{-1}(f(x))=h\]
-        \[t=f(x+h)-y=f(x+h)-f(x)\]
-        となります。\(t\to0\)の極限で、\(y+t\to f(x)\)になるので、\(y+t=f(x+h)\to f(x)\)つまり\(h\to0\)だから、
-        \[\frac{d}{dy}f^{-1}(y)=\lim_{h\to0}\frac{1}{\frac{f(x+h)-f(x)}{h}}\]
-        \[\frac{d}{dy}f^{-1}(y)=\frac{1}{\frac{df(x)}{dx}}\]
-        逆写像の微分は、元の写像の微分の逆数となります。
-    </div>
-    <h2>指数関数の微分</h2>
-    <div>
-        指数関数は対数関数の逆写像なので、
-        \[\frac{d}{dx}a^x=\frac{1}{\frac{d}{dy}\log_ay}=\frac{1}{\frac{\log_ae}{y}}=\frac{a^x}{\log_ae}\]
-        自然対数の場合は、
-        \[\frac{d}{dx}e^x=e^x\]
-        なんと微分しても元の自然対数に戻ります。
+        　こちらが接弦のグラフです。\(x=\frac{(2k-1)\pi}{2},\ (k\in\mathbb{Z})\)を除く実数を定義域とする写像です。こちらも定義域を\([-\frac{\pi}{2},\frac{\pi}{2}]\)などと縛ってあげることで逆写像\(\arctan:\mathbb{R}\to[-\frac{\pi}{2},\frac{\pi}{2}]\)が定義されます。
     </div>
     <h2>べき関数の微分</h2>
     <div>
-        　実数\(a,x\)について、ただし\(x\gt0\)です。べき関数\(x^a\)の自然対数を取ります。
+        　べき関数は、指数関数の底を変数として、指数の部分を固定する関数です。実数\(a,x\)について、ただし\(x\gt0\)です。べき関数\(x^a\)の自然対数を取ります。
         \[\ln x^a=a\ln x\]
         両辺を\(x\)で微分します。ただし、左辺は\(x^a\)を変数とする対数関数とべき関数\(x^a\)の合成写像と見て合成関数の微分を使います。
         \[\frac{d(\ln x^a)}{d(x^a)}\frac{dx^a}{dx}=a\frac{d\ln x}{dx}\]
         \[\frac{1}{x^a}\frac{dx^a}{dx}=a\frac{1}{x}\]
         \[\frac{d}{dx}x^a=ax^{a-1}\]
-        よく見る公式ですね。
+        よく見る公式ですね。特に
+        \[\frac{d}{dx}\frac{1}{x^n}=\frac{d}{dx}x^{-n}=-nx^{-n-1}=-\frac{n}{x^{n+1}}\]
+        はよく使います。
+    </div>
+    <h2>接弦の微分</h2>
+    <div>
+        　こちらもたまに使うので
+        \[\frac{d}{dx}\tan x=\frac{d}{dx}\frac{\sin x}{\cos x}=\frac{\cos x}{\cos x}-\frac{-\sin^2 x}{\cos x^2}=\frac{1}{\cos^2 x}\]
+        積の微分、合成写像の微分、べき関数の微分\(\frac{d}{dr}\frac{1}{r}=-\frac{1}{r^2}\)を使った問題でよい計算練習になると思います。
+    </div>
+    <h2>加法定理</h2>
+    <div>
+        　オイラーの公式\(e^{ix}=\cos x+i\sin x\)より、
+        \[e^{ix}e^{iy}=\cos x\cos y-\sin x\sin y+i(\cos x\sin y+\sin x\cos y)\]
+        指数関数の性質より、
+        \[e^{ix}e^{iy}=e^{i(x+y)}=\cos(x+y)+i\sin(x+y)\]
+        以上から、公式
+        \[\cos(x+y)=\cos x\cos y-\sin x\sin y\]
+        \[\sin(x+y)=\cos x\sin y+\sin x\cos y\]
+        を得ます。この2つの公式を加法定理といいます。
     </div>
 </body>
 </html>

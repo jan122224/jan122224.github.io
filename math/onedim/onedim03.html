@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞対数関数など
+    </div>
+    <h2>逆写像</h2>
+    <img src="image06.png" width="300px">
+    <div>
+        　写像\(f:A\to B\)について、任意の\(b\)に対応する\(f(a)=b\)となる\(a\)がただ１つだけ定まるような写像を全単射といいます。この矢印の帰り道もまた写像となります。これを写像\(f^{-1}:B\to A\)と定義して逆写像と呼びます。全単射\(f\)とその逆写像\(f^{-1}\)について、
+        \[f(f^{-1}(x))=f^{-1}(f(x))=x\]
+        が成立します。これは全単射を表す矢印と逆向きの矢印で行って帰ってくるだけなので、\(f^{-1}\circ f:x\mapsto x\)は何も変えないという写像となります。
+    </div>
+        <h2>積の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、関数\(f(x)g(x)\)の微分は、
+        \[\frac{d}{dx}(f(x)g(x))=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h}\]
+        \[=\lim_{h\to0}\frac{f(x+h)g(x+h)-f(x+h)g(x)}{h}\]
+        \[+\lim_{h\to0}\frac{f(x+h)g(x)-f(x)g(x)}{h}\]
+        \[=\lim_{h\to0}f(x+h)\frac{g(x+h)-g(x)}{h}+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}g(x)\]
+        \[\frac{d}{dx}(f(x)g(x))=\frac{df(x)}{dx}g(x)+f(x)\frac{dg(x)}{dx}\]
+        となります。特に\(g(x)=k\)が定数の場合、
+        \[\frac{dg(x)}{dx}=\lim_{h\to0}\frac{k-k}{h}=\lim_{h\to0}\frac{0}{h}=0\]
+        なので、
+        \[\frac{d}{dx}(kf(x))=k\frac{d}{dx}f(x)+f(x)\cdot0=k\frac{d}{dx}f(x)\]
+        となります。
+    </div>
+    <h2>合成写像の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の写像\(f:\mathbb{R}\to\mathbb{R},g:\mathbb{R}\to\mathbb{R}\)について、合成写像
+        \[f\circ g(x)=f(g(x))\]
+        を\(x\)を変数とする関数と見ます。合成写像の微分は、
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{h}\]
+        と表せますね。十分に小さい\(h\)について、\(g(x+h)-g(x)\neq0\)の場合に限り
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\frac{g(x+h)-g(x)}{h}\]
+        と式変形します。\(g:\mathbb{R}\to\mathbb{R}\)は\(C^1\)級写像なので、\(g(x+h)-g(x)=t\)と置けば、\(h\to0\)の時\(t\to0\)となります。\(t\)が\(0\)に近づかなければ、極限\((g(x+h)-g(x))/h\)が発散するため、\(C^1\)級ではありません。
+        \[\frac{d}{dx}f\circ g(x)=\lim_{h,t\to0}\frac{f(g(x)+t)-f(g(x))}{t}\frac{g(x+h)-g(x)}{h}\]
+        \[\frac{d}{dx}f\circ g(x)=\frac{df(g)}{dg}\frac{dg(x)}{dx}\]
+        合成関数\(f\circ g:\mathbb{R}\to\mathbb{R}\)の微分は、\(g(x)\)を変数とする関数\(f(g)\)の微分と、\(x\)を変数とする関数\(g(x)\)の微分の積で表されます。
+    </div>
+    <h2>逆写像の微分</h2>
+    <div>
+        　少なくとも\(C^1\)級の全単射である写像\(f:x\mapsto y\)について、十分に小さい\(t\)について、\(f^{-1}(y+t)-f^{-1}(y)\neq0\)の場合に限り
+        \[\frac{d}{dy}f^{-1}(y)=\lim_{t\to0}\frac{f^{-1}(y+t)-f^{-1}(y)}{t}=\lim_{t\to0}\frac{1}{\frac{t}{f^{-1}(y+t)-f^{-1}(y)}}\]
+        と式変形できます。\(f(x+h)=y+t\)となる\(h\)を考えます。\(y=f(x)\)であるから
+        \[f^{-1}(y+t)-f^{-1}(y)=f^{-1}(f(x+h))-f^{-1}(f(x))=h\]
+        \[t=f(x+h)-y=f(x+h)-f(x)\]
+        となります。\(t\to0\)の極限で、\(y+t\to f(x)\)になるので、\(y+t=f(x+h)\to f(x)\)つまり\(h\to0\)だから、
+        \[\frac{d}{dy}f^{-1}(y)=\lim_{h\to0}\frac{1}{\frac{f(x+h)-f(x)}{h}}\]
+        \[\frac{d}{dy}f^{-1}(y)=\frac{1}{\frac{df(x)}{dx}}\]
+        逆写像の微分は、元の写像の微分の逆数となります。
+    </div>
+    <h2>対数関数</h2>
+    <div>
+        　指数関数\(\exp:\mathbb{R}\to(0,\infty)\)は単調増加なので、任意の正の実数\(x_1,x_2\)について\(x_1\lt x_2\)ならば、\(e^{x_1}\lt e^{x_2}\)であり、任意の正実数\(e^{x}\)について、定義域の\(x\)が１つに定まります。\(\exp\)は全単射であり、逆写像が存在してそれを\(\ln:(0,\infty)\to\mathbb{R}\)と定義します。
+        \[\ln e^x=e^{\ln x}=x\]
+        が成立する写像とします。\(\ln x\)の\(x\gt0\)を真数といいます。
+    </div>
+    <h2>\(\ln x\)の性質</h2>
+    <div>
+        　\(p\)を有理数、\(x,y\gt0\)とします。
+    </div>
+    <div>
+        ・対数の和
+        \[\ln x+\ln y=\ln xy\]
+    </div>
+    <div>
+        ・真数のべき乗
+        \[\ln x^p=p\ln x\]
+        この２つの性質を示していきます。指数関数を丁寧にやったので簡単に示せます。どちらの性質も指数関数の性質から導きます。
+        \[\ln x+\ln y=\ln(e^{\ln x+\ln y})=\ln(e^{\ln x}e^{\ln y})=\ln xy\]
+        \[\ln x^p=\ln (e^{\ln x})^p=\ln e^{p\ln x}=p\ln x\]
+    </div>
+    
+    <h2>\(\ln x\)の微分</h2>
+    <div>
+        　対数関数\(\ln:(0,\infty)\to\mathbb{R}\)は指数関数\(\exp:\mathbb{R}\to(0,\infty)\)の逆写像なので、\(y=e^x\)とおいて、逆写像の微分を用いて、
+        \[\frac{d}{dy}\ln y=\frac{1}{\frac{d}{dx}e^x}=\frac{1}{e^x}=\frac{1}{y}\]
+        となります。
+    </div>
+    <h2>指数、対数の底</h2>
+    <div>
+        　\(a\gt0\)かつ\(a\neq0\)となる実数\(a\)について、底が\(a\)である指数関数を
+        \[a^x=e^{(\ln a)x}\]
+        と定義します。例えば、底が2である指数関数は、
+        \[2^x=e^{(\ln2 )x}\]
+        となります。有理数\(p\)について、\(2^p\)という実数を考えることができますが、\(2^x\)は\(x\)が実数でよい点で特別です。
+        \[2^x=1+\frac{(\ln2)x}{1!}+\frac{(\ln2)^2x^2}{2!}+\cdots\]
+        この級数により、実数の\(x\)に対してなめらかに値\(2^x\)の値が定まります。例えば\(x=3\)のように有理数であっても指数や対数の性質より、
+        \[\mathop{2^3}_{指数関数の意味の}=e^{(\ln 2)\times3}=e^{\ln 2^3}=\mathop{2^3}_{2を3回掛ける意味の}=8\]
+        のようにもともとの\(2\)を\(3\)回掛けるのと同じ意味で計算できるので単純に実数範囲への拡張となります。底が\(a\)の指数関数の微分は、
+        \[\frac{d}{dx}a^x=\frac{de^{(\ln a)x}}{d((\ln a)x)}\frac{d((\ln a)x)}{dx}=(\ln a)a^x\gt0\]
+        の単調増加なので逆写像\(\log_a:(0,\infty)\to\mathbb{R}\)を定義できます。
+        \[\log_aa^x=a^{\log_ax}=x\]
+        を満たすものとします。底を\(10\)とする対数を常用対数\(\log_{10}:(0,\infty)\to\mathbb{R}\)といいます。そのほかは見たことがありません。そんなに使う機会がないんだと思います。底が\(2\)である指数関数や対数関数はこんな感じになります。
+    </div>
+    <img src="image07.png" width="300px">
+</body>
+</html>
