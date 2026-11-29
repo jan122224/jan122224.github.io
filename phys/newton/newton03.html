@@ -46,7 +46,7 @@
         \[X(t)=B_1(\cos B_2\cos\omega t+\sin B_2\sin\omega t)\]
         加法定理より
         \[X(t)=B_1\cos(\omega t+B_2)\]
-        このような\(X(t)\)も解となります。特定の\(t\)に対して、定数を確定させる情報を初期条件と呼びます。初期条件として\(X(0)=A\)まで引っ張って、静かに話したとします。話した瞬間の速度は0なので、\(\frac{dX}{dt}(0)=0\)では定数\(C_1,C_2\)を決めていきましょう。
+        このような\(X(t)\)も解となります。特定の\(t\)に対して、定数を確定させる情報を初期条件と呼びます。初期条件として\(X(0)=A\)まで引っ張って、静かに離したとします。離した瞬間の速度は0なので、\(\frac{dX}{dt}(0)=0\)では定数\(C_1,C_2\)を決めていきましょう。
         \[X(0)=C_1\cos0+C_2\sin0=A\Rightarrow C_1=A\]
         \[\frac{dX}{dt}(0)=\omega(-C_1\sin0+C_2\cos0)=0\Rightarrow C_2=0\]
         以上から、\(X=A\cos\omega t\)となります。\(B_1,B_2\)も求めてみましょう。
@@ -67,15 +67,15 @@
         速度\(\frac{dX}{dt}\)は常には0でないので、
         \[m\frac{d^2X}{dt^2}=-kX\]
         復元力がはたらく物体の運動方程式が得られます。次は力学的エネルギー保存則を用いた解法を見ていきます。力学的エネルギー保存則より
-        \[\left(\frac{dX}{dt}\right)^2+\omega^2X^2=\sqrt{2E}^2\]
-        \[\left(\frac{\frac{dX}{dt}}{\sqrt{2E}}\right)^2+\left(\frac{X}{\frac{\sqrt{2E}}{\omega}}\right)^2=1\]
+        \[\left(\frac{dX}{dt}\right)^2+\omega^2X^2=\sqrt{\frac{2E}{m}}^2\]
+        \[\left(\frac{\frac{dX}{dt}}{\sqrt{2E/m}}\right)^2+\left(\frac{X}{\frac{\sqrt{2E/m}}{\omega}}\right)^2=1\]
         これは、\(\frac{dX}{dt},X\)を変数とする座標平面で楕円を表す方程式であり、
-        \[\begin{cases}\frac{dX}{dt}=\sqrt{2E}\cos\phi\\X=\frac{\sqrt{2E}}{\omega}\sin\phi\end{cases}\]
+        \[\begin{cases}\frac{dX}{dt}=\sqrt{2E/m}\cos\phi\\X=\frac{\sqrt{2E/m}}{\omega}\sin\phi\end{cases}\]
         と表すことができます。後は\(\phi(t)\)を求めていきましょう。2番目の式\(X\)を微分して、1番目の式と比較します。
-        \[\frac{d}{dt}X(t)=\frac{\sqrt{2E}}{\omega}\frac{d\phi}{dt}\cos\phi=\sqrt{2E}\cos\phi\]
-        \[\frac{\sqrt{2E}}{\omega}\left(\frac{d\phi}{dt}-\omega\right)=0\Rightarrow\frac{d\phi}{dt}=\omega\]
+        \[\frac{d}{dt}X(t)=\frac{\sqrt{2E/m}}{\omega}\frac{d\phi}{dt}\cos\phi=\sqrt{2E/m}\cos\phi\]
+        \[\frac{\sqrt{2E/m}}{\omega}\left(\frac{d\phi}{dt}-\omega\right)=0\Rightarrow\frac{d\phi}{dt}=\omega\]
         依って、\(\phi(t)=\omega t+\phi_0\)単振動の解は、
-        \[X(t)=\frac{\sqrt{2E}}{\omega}\cos(\omega t+\phi_0)\]
+        \[X(t)=\frac{\sqrt{2E/m}}{\omega}\cos(\omega t+\phi_0)\]
         のように求めることもできます。
     </div>
     <script>
