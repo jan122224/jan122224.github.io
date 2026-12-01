@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/index.html">実数空間\(\mathbb{R}\)</a>＞リーマン積分
+    </div>
+    <h2>リーマン積分(簡易版)</h2>
+    <img src="image11.png" width="300px">
+    <div>
+        少なくとも\(C^0\)級写像(連続な写像)\(f:[a,b]\to \mathbb{R}\)であれば積分を定義できるのでもっと緩い条件もありますが今回は\(C^0\)級という前提で行きます。区間を\(n\)等分の長さに分けます。\(x_{i+1}=x_i+\frac{b-a}{n}\)を用いて
+        \[a=x_0\lt x_2\lt\cdots\lt x_n=b,\ \varDelta x=\frac{b-a}{n}\]
+        と表してみます。底辺\(\varDelta x\)、高さ\(f(x_{i-1})\)の長方形を\(i\)番目の長方形として\(n\)個の長方形で区間\([a,b]\)を埋め尽くします。この長方形の面積の総和は、
+        \[S_n=\sum_{i=0}^{n-1}f(x_i)\varDelta x\]
+        となります。\(S_n\)をリーマン和といいます。リーマン和の極限\(S=\lim_{n\to\infty}S_n\)は、\(x\)軸、グラフ\(y=f(x)\)直線\(x=a,x=b\)で囲まれた部分の面積になりそうですね。この極限\(S\)が１つに定まるときリーマン積分
+        \[S=\int_a^bf(x)dx\]
+        が定義できます。\([a,b]\)を積分範囲といいます。
+    </div>
+    <h2>微分積分学の基本定理</h2>
+    <div>
+        \(C^1\)級写像\(f:[a,b]\to\mathbb{R}\)の微分を積分すると元の写像に戻るというのが微分積分学の基本定理です。では示していきましょう。
+        \(\frac{f(x)}{dx}\)の積分を計算してみます。
+        \[\int_a^b\frac{df(x)}{dx}dx=\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac{df(x_i)}{dx}\varDelta x\]
+        微分の定義より、
+        \[=\lim_{n\to\infty}\lim_{h\to0}\sum_{i=0}^{n-1}\frac{f(x_i+h)-f(x_i)}{h}\varDelta x\]
+        \(h\)は極限として\(0\)に近づく数であればどのように極限をとっても微分の値が変わらないように定義したので、、\(h=\varDelta x\)します。\(n\to\infty\)の極限で、ちゃんと\(\varDelta x=\frac{b-a}{n}\to0\)となります。
+        \[=\lim_{n\to\infty}\sum_{i=0}^{n-1}(f(x_i+\varDelta x)-f(x_i))\]
+        \(x_{i+1}=x_i+\varDelta x\)より、
+        \[=\lim_{n\to\infty}\{(f(x_1)-f(x_0))+(f(x_2)-f(x_1))+\cdots+(f(x_n)-f(x_{n-1}))\}\]
+        \[\int_a^b\frac{df(x)}{dx}dx=\lim_{n\to\infty}(f(x_{n-1})-f(x_0))\]
+        \(x_{n-1}=b-\frac{b-a}{n}\)は、\(n\to\infty\)の極限で、\(x_{n-1}\to b\)となるので、
+        \[\int_a^b\frac{df(x)}{dx}dx=f(b)-f(a)\]
+        \(C^0\)級写像\(\frac{df}{dx}:[a,b]\to\mathbb{R}\)のリーマン和の極限が\(f(b)-f(a)\)の１つに定まるので、\(C^0\)級写像がリーマン積分可能であるということも分かりました。リーマン積分は、面積を求める極限となります。微分積分学の基本定理により、細長い長方形で埋め尽くす以外にも、リーマン積分したい写像の微分前の写像を探すことにより積分を計算できることが分かりました。\(\frac{dF(x)}{dx}=f(x)\)を満たす関数\(F(x)\)を\(f(x)\)の原始関数と呼びます。原始関数さえ求めることができれば
+        \[\int_a^bf(x)dx=\int_a^b\frac{dF(x)}{dx}dx=F(b)-F(a)\]
+        積分を原始関数の差\(F(b)-F(a)\)として簡単に求められます。
+    </div>
+    <div>
+        (例)\(y=x^2\)における区間\([1,2]\)の部分の面積
+    </div>
+    <img src="image12.png" width="300px">
+    <div>
+        求める積分は、
+        \[\int_1^2x^2dx\]
+        です。細長い長方形を敷き詰めなくても微分積分学の基本定理より\(\frac{d}{dx}\frac{x^3}{3}=x^2\)なので、原始関数が\(\frac{x^3}{3}\)ということさえわかれば、
+        \[\int_1^2x^2dx=\int_1^2\frac{d}{dx}\left(\frac{x^3}{3}\right)dx=\frac{2^3}{3}-\frac{1^3}{3}=\frac{7}{3}\]
+        と求めることができます。
+    </div>
+    <h2>不定積分</h2>
+    <div>
+        　先ほどの例題であることに気づきます。
+        \[\frac{d}{dx}\left(\frac{x^3}{3}+5\right)=x^2\]
+        なので、こちらも原始関数となります。
+        \[\int_1^2x^2dx=\left(\frac{2^3}{3}+5\right)-\left(\frac{1^3}{3}+5\right)=\frac{7}{3}\]
+        リーマン積分も同様の値が得られますね。原始関数\(F(x)\)に定数\(C\)を足した関数\(G(x)=F(x)+C\)の微分は、
+        \[\frac{dG(x)}{dx}=\frac{dF(x)}{dx}+\frac{dC}{dx}=\frac{dF(x)}{dx}=f(x)\]
+        つまりある関数\(f(x)\)の原始関数、定数項を自由に選べるため無数にあり正しくは原始関数\(F(x)+C\)などと表さなければなりません。原始関数を求める計算を不定積分と呼び、
+        \[\int f(x)dx=F(x)+C\]
+        のように表します。原始関数さえ求めてしまえば、原始関数の差として積分の値を求めることができるため不定積分を求めるということが重宝されます。よく使う不定積分を載せておきます。微分をすると不定積分される関数に戻るので確認は容易だと思います。
+        \[\int e^x\ dx=e^x+C\]
+        \[\int \frac{1}{x}\ dx=\ln x+C\quad (x\gt0)\]
+        \[\int x^a\ dx=\frac{x^{a+1}}{a+1}+C\quad (a\neq -1)\]
+        \[\int\cos x\ dx=\sin x+C\]
+        \[\int\sin x\ dx=-\cos x+C\]
+        この辺りは暗記しておきましょう。
+    </div>
+</body>
+</html>
