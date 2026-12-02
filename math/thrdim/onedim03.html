@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/thrdim/index.html">3次元ユークリッド空間\(\mathbb{R}^3\)</a>＞ベクトルの外積
+    </div>
+    <h2>3次元ユークリッド空間\(\mathbb{R}^3\)</h2>
+    <div>
+        ベクトルの外積と呼ばれる\(\mathbb{R}^3\)限定の演算を紹介します。過去に作った多様体のページの記事をコピペしたものです。
+    </div>
+    <h2>平行6面体の体積</h2>
+    <img src="image01.png" width="300px">
+    <div>
+        　初めに、ベクトル\(\vec{a}=(a^1,a^2,a^3),\vec{b}=(b^1,b^2,b^3)\)、この２ベクトルのなす角を\(\theta\)とします。内積の図形的表現を見てみます。余弦定理を使えば簡単です。
+        \[|\vec{a}|^2+|\vec{b}|^2-2|\vec{a}||\vec{b}|\cos\theta=|\vec{b}-\vec{a}|^2=(\vec{b}-\vec{a})\cdot(\vec{b}-\vec{a})\]
+        \[|\vec{a}|^2+|\vec{b}|^2-2|\vec{a}||\vec{b}|\cos\theta=|\vec{b}|^2-2\vec{a}\cdot\vec{b}+|\vec{a}|^2\]
+        \[\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta=\sqrt{\sum_i(a^i)^2}\sqrt{\sum_j(b^j)^2}\cos\theta\]
+        内積は、２ベクトルの大きさとそのなす角の余弦を掛けた値と等しいってことですね。特に\(|\vec{a}||\vec{b}|\cos\theta=0\)なら\(\theta=\pi/2(0\lt\theta\lt\pi)\)２ベクトルは垂直ということになります。この２つのベクトルこれを利用してベクトル\(\vec{a},\vec{b}\)を隣り合う2辺とする平行四辺形の面積\(S\)を三角比を使わないで求めてみましょう。
+        \[S=|\vec{a}||\vec{b}|\sin\theta\]
+        \[=\sqrt{\sum_i(a^i)^2}\sqrt{\sum_j(b^j)^2}\sin\theta\]
+        両辺を2乗します。
+        \[S^2=\sum_i(a^i)^2\sum_j(b^j)^2(1-\cos^2\theta)\]
+        \[=\sum_i(a^i)^2\sum_j(b^j)^2\left(1-\frac{(a^1b^1+a^2b^2+a^3b^3)^2}{\sum_i(a^i)^2\sum_j(b^j)^2}\right)\]
+        \[=\sum_i\sum_j(a^ib^j)-(a^1b^1)^2-(a^2b^2)^2-(a^3b^3)^2\]
+        \[-2(a^1b^1a^2b^2+a^2b^2a^3b^3+a^3b^3a^1b^1)\]
+        \[=(a^1b^2)^2-2a^1b^1a^2b^2+(a^2b^1)^2\]
+        \[+(a^2b^3)^2-2a^2b^2a^3b^3+(a^3b^2)^2\]
+        \[+(a^3b^1)^2-2a^3b^3a^1b^1+(a^1b^3)^2\]
+        以上から、
+        \[S^2=(a^1b^2-a^2b^1)^2+(a^2b^3-a^3b^2)^2+(a^3b^1-a^1b^3)^2\]
+        \(S\gt0\)なのでこれの平方根が平行四辺形の面積となります。一瞬だけ2次元の話をします。2次元のベクトル\(\vec{a},\vec{b}\)について3次元のベクトルの\(z\)成分だけを０としたものとすれば、\(x,y\)平面でベクトル\(\vec{a},\vec{b}\)が作る平行四辺形の面積は上の式から\(a^3=b^3=0\)として
+        \[S_{xy}=|a^1b^2-a^2b^1|\]
+        となります。\(|a|\)は\(a\)の絶対値でもし\(a\)が負だったらプラスにします。3次元に話を戻してベクトル\(\vec{S}\)を、
+        \[\vec{S}=\begin{pmatrix}a^2b^3-a^3b^2
+        \\a^3b^1-a^1b^3
+        \\a^1b^2-a^2b^1\end{pmatrix}\]
+        というベクトルとみなしてみます。面積は、\(S=\sqrt{\vec{S}\cdot\vec{S}}\)となります。
+        \[\vec{S}\cdot\vec{a}=a^1a^2b^3-a^1b^2a^3+b^1a^2a^3-a^1a^2b^3\]
+        \[a^1b^2a^3-b^1a^2a^3=0\]
+        \[\vec{S}\cdot\vec{b}=b^1a^2b^3-b^1b^2a^3+b^1b^2a^3-a^1b^2b^3\]
+        \[a^1b^2b^3-b^1a^2b^3=0\]
+        つまり\(\vec{S}\)は平行四辺形に垂直なベクトルとなります。更に平行六面体の体積を求めてみます。
+    </div>
+    <img src="image02.png" width="300px">
+    <div>
+        　ベクトル\(\vec{a},\vec{b},\vec{c}\)を隣り合う３辺とする平行6面体(平行四辺形が６面の図形)の体積\(V\)を求めてみましょう。先ほど求めた\(|\vec{S}|\)を底辺として、高さ\(h\)を求めてみます。また底辺垂直からの\(\vec{c}\)の角度を\(\gamma\)とします。底辺に垂直なベクトル\(\vec{S}\)を利用して、
+        \[h=|\vec{c}|\cos\gamma=|\vec{c}|\left|\frac{\vec{S}}{|\vec{S}|}\right|\cos\gamma\]
+        単位法線ベクトル\(|\vec{S}/|\vec{S}||\)を勝手にかけてますが、\(|\vec{S}/|\vec{S}||=|\vec{S}|/|\vec{S}|=1\)なので問題ないです。これにより高さ\(h\)はベクトル\(c\)と法線単位ベクトルの内積であることが分かります。
+        \[h=\vec{c}\cdot\left(\frac{1}{|\vec{S}|}\vec{S}\right)=\frac{1}{|\vec{S}|}\vec{c}\cdot\vec{S}\]
+        ベクトル\(\vec{c}\)と法線単位ベクトルの内積で求まります。よって体積\(V\)は
+        \[V=h|\vec{S}|=\vec{S}\cdot\vec{c}\]
+        \[=\begin{pmatrix}a^2b^3-a^3b^2
+        \\a^3b^1-a^1b^3
+        \\a^1b^2-a^2b^1\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}\]
+        \[V=a^1b^2c^3-a^2b^1c^3+a^3b^1c^2\]
+        \[-a^1b^3c^2+a^2b^3c^1-a^3b^2c^1\]
+        となります。
+    </div>
+    <h2>ベクトルの外積</h2>
+    <div>
+        　\(\mathbb{R}^3\)のベクトル\(\vec{a}=(a^1,a^2,a^3),\vec{b}=(b^1,b^2,b^3)\)についてベクトルの外積を
+        \[\vec{a}\times\vec{b}=\vec{S}=\begin{pmatrix}a^2b^3-a^3b^2
+        \\a^3b^1-a^1b^3
+        \\a^1b^2-a^2b^1\end{pmatrix}\]
+        によって定義します。定義より、
+        \[\vec{a}\times\vec{b}=\begin{pmatrix}a^2b^3-a^3b^2
+        \\a^3b^1-a^1b^3
+        \\a^1b^2-a^2b^1\end{pmatrix}=-\begin{pmatrix}a^3b^2-a^2b^3
+        \\a^1b^3-a^3b^1
+        \\a^2b^1-a^1b^2\end{pmatrix}=-\vec{a}\times\vec{b}\]
+        外積は順番を変えると符号が変わります。
+        \((\vec{a}\times\vec{b})\cdot\vec{c}\)は3ベクトルの平行6面体の体積となります。\(\vec{c}=\vec{a},\vec{b}\)の場合つぶれて平行6面体をなさない為体積は\(0\)となります。
+        \[(\vec{a}\times\vec{b})\cdot\vec{b}=|\vec{a}\times\vec{b}||\vec{b}|\cos\gamma=0\]
+        2ベクトル\(\vec{a}\times\vec{b},\ \vec{c}\)の内積が\(0\)ということは、\(\vec{a}\times\vec{b}\)と\(\vec{b}\)は直交しているということになります。同様に\(\vec{a}\times\vec{b}\)と\(\vec{a}\)も直交しています。外積の大きさは平行四辺形の大きさと等しいので、単位ベクトル(大きさが1のベクトル)\(\vec{n}\)を
+        \[\vec{n}=\frac{\vec{a}\times\vec{b}}{|\vec{a}||\vec{b}|\sin\theta}\]
+        と表すことで、外積の幾何学的表現
+        \[\vec{a}\times\vec{b}=|\vec{a}||\vec{b}|\sin\theta\ \vec{n}\]
+        を得ることができます。
+    </div>
+</body>
+</html>
