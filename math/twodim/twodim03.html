@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/twodim/index.html">2次元ユークリッド空間\(\mathbb{R}^2\)</a>＞
+    </div>
+    <h2>余弦定理</h2>
+    <img src="image01.png" width="300px">
+    <div>
+        　余弦定理
+        \[c^2=a^2-2ab\cos C+b^2\]
+        を示していきます。三角形\(ABC\)の頂点\(A\)から直線\(BC\)に垂線をおろして交点を\(H\)とします。三角形\(AHC\)について、三平方の定理より
+        \[c^2=BH^2+AH^2\]
+        (i)　角\(C\)が鋭角の場合、
+        \[c^2=(a-b\cos C)^2+(b\sin C)^2\]
+        \[=a^2-2ab\cos C+b^2(\cos^2 C+\sin^2 C)\]
+        (ii)　角\(C\)が鈍角の場合、
+        \[c^2=(a+b\cos(\pi-C))^2+(b\sin(\pi-C))^2\]
+        \[=a^2+2ab\cos(\pi-C)+b^2(\cos^2(\pi-C)+\sin^2(\pi-C))\]
+        \(\cos(\pi-C)=\cos(C-\pi)=-\cos C\)のため(i),(ii)いずれの場合でも定理は成立しています。
+
+    </div>
+    <h2>ベクトル空間\(V^2\)</h2>
+    <div>
+        　2つの実数の組\(\boldsymbol{a}=(a_1,a_2)\)を考えます。この２つの実数について、加法、スカラー倍
+        \[(a_1,a_2)+(b_1,b_2)=(a_1+b_1,a_2+b_2),\quad (a_1,a_2,b_1,b_2\in\mathbb{R})\]
+        \[k(a_1,a_2)=(ka_1,ka_2),\quad (k\in\mathbb{R})\]
+        が定義できる場合、２つの実数の組\(\boldsymbol{a}\)をベクトルといいます。更にすべてのベクトルの集合をベクトル空間\(V^2\)といいます。(2次元)ベクトル空間\(V^2\)の任意の元(要素)\(\boldsymbol{a}\)が2つのベクトル\(\boldsymbol{v}_1,\boldsymbol{v}_2\)を用いて、
+        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2,\quad(C_1,C_2\in\mathbb{R})\]
+        と表せるとき、\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)をベクトル空間\(V\)の基底といいます。このように定数倍して足し合わせたものを線形結合などと呼びます。
+    </div>
+    <div>例１\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}=\{(1,1),(0,-1)\}\)は2次元ベクトル空間の基底となります。</div>
+    <div>
+        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2\]
+        \[(a_1,a_2)=(C_1,C_1)+(0,-C_2)=(C_1,C_1-C_2)\]
+        \(C_1=a_1,C_2=a_1-a_2\)とすれば任意のベクトル\(\boldsymbol{a}\)を基底\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)の線形結合で表すことができます。
+    </div>
+    <div>例　\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}=\{(1,2),(2,4)\}\)は2次元ベクトル空間の基底となりません。</div>
+    <div>
+        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2\]
+        \[(a_1,a_2)=(C_1,2C_1)+(2C_2,4C_2)=(C_1-2C_2,2(C_1-2C_2))\]
+        \(\boldsymbol{a}=(1,0)\)のようなベクトルは、
+        \[\begin{cases}1=C_1-C_2\\
+        0=2(C_1-C_2)\end{cases}\]
+        を満たす\(C_1,C_2\)が必要であり、そのような\(C_1,C_2\)はありません。ユークリッド空間を導入すると、ベクトルが空間上の矢印となり、矢印が重なっていると基底にならない、矢印が重なっていなければ基底になるという様に視覚的にわかるようになります。特に
+        \[\boldsymbol{e}_1=(1,0),\boldsymbol{e}_2=(0,1)\]
+        を正規直交基底といいます。
+    </div>
+    <h2>内積</h2>
+    <div>
+        　ベクトル\(\boldsymbol{a}=a_1\boldsymbol{e}_1+a_2\boldsymbol{e}_2,\boldsymbol{b}=b_1\boldsymbol{e}_1+b_2\boldsymbol{e}_2\)について、
+        \[\boldsymbol{a}\cdot\boldsymbol{b}=\sum_{i=1}^2a_ib_i=a_1b_1+a_2b_2\]
+        により定義します。内積の計算結果は実数になります。
+    </div>
+    <h2>2次元ユークリッド空間\(\mathbb{R}^2\)</h2>
+    <div>
+        　内積を備えた2次元ベクトル空間\(V^2\)を2次元ユークリッド空間\(\mathbb{R}^2\)とします。ベクトル空間に内積を定義することで、距離や角度という概念を考えることができるようになります。
+    </div>
+    <img src="image02.png" width="300px">
+    <div>
+        　ベクトル\(\boldsymbol{a}\)の大きさを\(|\boldsymbol{a}|=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}=\sqrt{a_1^2+a_2^2}\)により定義します。ここで、\(|\boldsymbol{b}-\boldsymbol{a}|^2\)を内積の定義に従って計算していきます。
+        \[|\boldsymbol{b}-\boldsymbol{a}|^2=(b_1-a_1,b_2-a_2)\cdot(b_1-a_1,b_2-a_2)\]
+        \[=(b_1-a_1)^2+(b_2-a_2)^2\]
+        \[=a^2_1+a_2^2-2(a_1b_1+a_2b_2)+b_1^2+b_2^2\]
+        \[|\boldsymbol{b}-\boldsymbol{a}|^2=|\boldsymbol{a}|^2-2\boldsymbol{a}\cdot\boldsymbol{b}+|\boldsymbol{b}|^2\]
+        ここで余弦定理よりベクトル\(\boldsymbol{a},\boldsymbol{b}\)の間のなす角を\(\theta\in[0,\pi]\)とすれば余弦定理より、
+        \[|\boldsymbol{b}-\boldsymbol{a}|^2=|\boldsymbol{a}|^2-2|\boldsymbol{a}||\boldsymbol{b}|\cos\theta+|\boldsymbol{b}|^2\]
+        この２つの式を比較して、余弦定理の幾何学的な表現
+        \[\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}||\boldsymbol{b}|\cos\theta\]
+        を得ます。
+    </div>
+    <div>例　\(\boldsymbol{a}=(2,6)\)と正規直交基底</div>
+    <div>
+        正規直交基底\(\boldsymbol{e}_1=(0,1),\boldsymbol{e}_2=(1,0)\)のなす角\(\theta\)は、
+        \[\cos\theta=\frac{\boldsymbol{e}_1\cdot\boldsymbol{e}_2}{|\boldsymbol{e}_1||\boldsymbol{e}_2|}=\frac{0+0}{1\cdot 1}=0\Rightarrow\theta=\frac{\pi}{2}\]
+        \(\boldsymbol{e}_1\)と\(\boldsymbol{e}_2\)のなす角は直角であり直交基底という名はこれが由来となっていると思われます。\(\boldsymbol{a}=(2,6)\)は、\(x\)軸正の方向に\(2\)、\(y\)軸正の方向に\(6\)進んだベクトルであり、正規直交基底を用いて、
+        \[\boldsymbol{a}=(2,6)=2\boldsymbol{e}_1+6\boldsymbol{e}_2\]
+        となります。
+    </div>
+</body>
+</html>
