@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/twodim/index.html">2次元ユークリッド空間\(\mathbb{R}^2\)</a>＞スカラー場、ベクトル場の偏微分
+    </div>
+    <h2>平均の定理</h2>
+    <img src="image03.png" width="300px">
+    <div>
+        　後で使うので平均値の定理というものを紹介します。\(C^1\)級写像\(f:[a,b]\to\mathbb{R}\)について、\(a\)から\(b\)までの平均の傾きと\(\frac{df}{dx}(c)\)が等しくなるような\(c\in[a,b]\)が存在するという定理です。
+        \[\frac{f(b)-f(a)}{b-a}=\frac{df}{dx}(c)\]
+    </div>
+    <img src="image04.png" width="300px">
+    <div>
+        正しい証明ではありませんが、このように平均の傾きが水平になるように傾けると、点\((a,f(a))\)と\((b,f(b))\)は同じ高さとなります。グラフは山と谷の繰り返しとなります。(平均の傾き次第で崖みたいになる場合もありますが、)昇りがあれば必ず降りの点が存在するので、その点で接線を取れば自明な気がします。\(b-a=h,c=a+(b-a)\theta,\ \theta\in[0,1]\)を用いて、
+        \[\frac{f(a+h)-f(a)}{h}=\frac{df}{dx}(a+\theta_1h)\]
+        とも表すことができます。
+    </div>
+    <h2>スカラー場</h2>
+    <div>
+        \[f(x,y)=\begin{cases}yx^2+3&(0\le x)\\
+        -yx^2+3&(x\lt 0)\end{cases}\]
+        のように2つの変数により、1つのスカラー(数字)が定まるものをスカラー場といいます。\(f:\mathbb{R}^2\to\mathbb{R}\)という記号で表します。
+    </div>
+    <h2>偏微分</h2>
+    <div>
+        スカラー場\(f:\mathbb{R}^2\to\mathbb{R}\)に対して\(x\)の偏微分を、
+        \[\frac{\partial }{\partial x}f(x,y)=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}{h}\]
+        とします。こちらも微分と同様に極限が存在しなければ偏微分不可能とします。\(x\)の偏微分とは\(x\)だけ変数だと思って微分するということです。先ほどの例だと、
+        \[f(x,y)=\begin{cases}yx^2+3&(0\le x)\\
+        -yx^2+3&(x\lt 0)\end{cases}\]
+        の\(x\)の偏微分は、
+        \[\frac{\partial}{\partial x}f(x,y)=2y|x|\]
+        \(x=0\)でなめらかでないので、\(x\)の定義域が実数全体などの場合は、さらに\(x\)で偏微分することはできません。
+        \(y\)の偏微分は何回でもできます。
+        \[\frac{\partial}{\partial y}f(x,y)=\begin{cases}x^2+3&(0\le x)\\
+        -x^2+3&(x\lt 0)\end{cases}\]
+        更に\(y\)で偏微分すると、
+        \[\frac{\partial^2}{\partial y^2}f(x,y)=0\]
+        後は何回偏微分しても0です。\(x\)で偏微分した後に\(y\)で偏微分、\(x\)で偏微分した後に\(y\)で偏微分というパターンも考えられます。
+        \[\frac{\partial^2}{\partial x\partial y}=2|x|,\ \frac{\partial^2}{\partial y\partial x}=2|x|\]
+        偏微分の順番が違うのに同じ計算結果になっています。これはたまたまではありません後で偏微分が交換可能な条件のところで見ていきます。
+    </div>
+    <h2>連続写像\(f:\mathbb{R}^2\to\mathbb{R}\)</h2>
+    <div>
+        　スカラー場\(f:\mathbb{R}^2\to\mathbb{R}\)が点\(x,y\)で連続であるとは、\(h_1,h_2\)を\(0\)にする極限
+        \[\lim_{h_1,h_2\to0}f(x+h_1,y+h_2)\]
+        が\(h_1,h_2\to0\)のやり方に依らず\(f(x,y)\)に定まることとします。
+    </div>
+    <img src="image05.png" width="300px">
+    <div>
+        　\(\boldsymbol{r}=(x,y)\)と\(\boldsymbol{h}=(h_1,h_2)\)とすれば、\(\boldsymbol{r}\)の任意の近くの点\(\boldsymbol{r}+\boldsymbol{h}\)から\(\boldsymbol{r}\)に近づけ続けるということです。この見方がができれば、\(\mathbb{R}\)の時の右極限と左極限が\(\mathbb{R}^2\)ではあらゆる方向を考えなければいけないという点だけで連続の考え方は単純な拡張になっていることが分かります。
+    </div>
+    <h2>\(C^r\)級写像\(f:\mathbb{R}^2\to\mathbb{R}\)</h2>
+    <div>
+        　スカラー場\(f:\mathbb{R}^2\to\mathbb{R}\)の１階偏微分
+        \[\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\]
+        が存在して、かつ連続な場合スカラー場\(f:\mathbb{R}^2\to\mathbb{R}\)は\(C^1\)級であるとします。２階偏微分
+        \[\frac{\partial^2 f}{\partial x^2},\frac{\partial^2 f}{\partial x\partial y},\frac{\partial^2 f}{\partial y\partial x},\frac{\partial^2 f}{\partial y^2}\]
+        がすべて存在して連続であれば、\(C^2\)級です。同様にして全ての\(r\)階偏微分が存在して連続であれば、\(C^r\)級写像となります。任意の階数微分できる場合は、\(C^\infty\)級です。
+    </div>
+
+    <h2>偏微分の交換</h2>
+    <div>
+        \(C^2\)級写像\(f:\mathbb{R}^2\to\mathbb{R}\)について、
+        \[\frac{\partial^2 f}{\partial y\partial x}(x,y)=\lim_{h_1\to0}\frac{\frac{\partial f}{\partial x}(x+h_1,y)-\frac{\partial f}{\partial x}(x,y)}{h_1}\]
+        \[=\lim_{h_1\to0}\left(\lim_{h_2\to0}\frac{f(x+h_1,y+h_2)-f(x+h_1,y)-f(x,y+h_2)+f(x,y)}{h_1h_2}\right)\]
+        \(f(x+h_1,y)-f(x,y)\)について平均値の定理より、
+        \[=\lim_{h_1\to0}\left(\lim_{h_2\to0}\frac{\frac{\partial f}{\partial y}(x+h_1,y+\theta_2h_2)-\frac{\partial f}{\partial y}(x,y+\theta_2h_2)}{h_1}\right)\]
+        となる\(\theta_2\in[0,1]\)が存在します。\(\frac{\partial f}{\partial y}(x,y+\theta_2h_2)\)について平均値の定理より
+        \[=\lim_{h_1\to0}\left(\lim_{h_2\to0}\frac{\partial^2 f}{\partial x\partial y}(x+h_1,y+\theta_2h_2)\right)\]
+        \(f:\mathbb{R}^2\to\mathbb{R}\)が\(C^2\)級なので、\(\frac{\partial^2f}{\partial x\partial y}(x,y)\)への極限の取り方に依らないので、
+        \[\frac{\partial^2 f}{\partial y\partial x}(x,y)=\frac{\partial^2 f}{\partial x\partial y}(x,y)\]
+        等号で繋がっている為\(\frac{\partial^2f}{\partial y\partial x}\)も連続となります。２階偏微分でなくても\(f_x=\frac{\partial f}{\partial x}\)と置けば、
+        \[\frac{\partial^3 f}{\partial x\partial y\partial x}=\frac{\partial^2 f_x}{\partial x\partial y}\]
+        \(f_x\)が\(C^2\)級であれば、
+        \[=\frac{\partial^2 f_x}{\partial x\partial y}=\frac{\partial^2 f_x}{\partial y\partial x}=\frac{\partial^3 f}{\partial y\partial x^2}\]
+        このように十分なめらかな写像であれば、高次の偏微分でも交換できます。
+
+    </div>
+    <h2>ベクトル場</h2>
+    <div>
+        ベクトル場\(f:\mathbb{R}^2\to\mathbb{R}^2\)を\(\mathbb{R}^2\)上の点\((x,y)\)から別の\(\mathbb{R}^2\)上の点\((f_x(x,y),f_y(x,y))\)を定めるものとします。スカラー場を２つ並べたものという見方もできます。ベクトル場にはベクトル表記があり
+        \[\boldsymbol{f}(x,y)=(f_x(x,y),f_y(x,y))\]
+        などと表すことができます。更に変数も\((x,y)=\boldsymbol{x}\)とすれば、
+        \[\boldsymbol{f}(\boldsymbol{x})=(f_x(\boldsymbol{x}),f_y(\boldsymbol{x}))\]
+        さらにすっきりします。ベクトル場の偏微分は、各スカラー場に作用するものとします。
+        \[\frac{\partial\boldsymbol{f}}{\partial x}(\boldsymbol{x})=\left(\frac{\partial f_x}{\partial x}(\boldsymbol{x}),\frac{\partial f_y}{\partial y}(\boldsymbol{x})\right)\]
+        その他はベクトルと同じように計算できるものとします。
+    </div>
+</body>
+</html>
