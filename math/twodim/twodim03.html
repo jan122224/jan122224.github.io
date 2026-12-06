@@ -8,80 +8,69 @@
 </head>
 <body>
     <div>
-        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/twodim/index.html">2次元ユークリッド空間\(\mathbb{R}^2\)</a>＞
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/math/twodim/index.html">2次元ユークリッド空間\(\mathbb{R}^2\)</a>＞ベクトル場の積分、ナブラ演算子\(\nabla\)
     </div>
-    <h2>余弦定理</h2>
-    <img src="image01.png" width="300px">
+    <h2>チェーンルール(合成関数の微分の拡張)</h2>
     <div>
-        　余弦定理
-        \[c^2=a^2-2ab\cos C+b^2\]
-        を示していきます。三角形\(ABC\)の頂点\(A\)から直線\(BC\)に垂線をおろして交点を\(H\)とします。三角形\(AHC\)について、三平方の定理より
-        \[c^2=BH^2+AH^2\]
-        (i)　角\(C\)が鋭角の場合、
-        \[c^2=(a-b\cos C)^2+(b\sin C)^2\]
-        \[=a^2-2ab\cos C+b^2(\cos^2 C+\sin^2 C)\]
-        (ii)　角\(C\)が鈍角の場合、
-        \[c^2=(a+b\cos(\pi-C))^2+(b\sin(\pi-C))^2\]
-        \[=a^2+2ab\cos(\pi-C)+b^2(\cos^2(\pi-C)+\sin^2(\pi-C))\]
-        \(\cos(\pi-C)=\cos(C-\pi)=-\cos C\)のため(i),(ii)いずれの場合でも定理は成立しています。
-
+        ２つの\(C^1\)級ベクトル場\(f:(x_1,x_2)\mapsto(y_1,y_2),g:(y_1,y_2)\mapsto(g_1,g_2)\)
+        について、偏微分
+        \[\frac{\partial g_1(y_1(x_1,x_2),y_2(x_1,x_2))}{\partial x_1}\]
+        を計算します。式が煩雑になるため、\(x_2\)は常に固定されているので省略します。
+        \[=\lim_{h\to0}\frac{g_1(y_1(x_1+h),y_2(x_1+h))-g_1(y_1(x_1),y_2(x_1))}{h}\]
+        \[=\lim_{h\to0}\frac{g_1(y_1(x_1+h),y_2(x_1+h))-g_1(y_1(x_1),y_2(x_1+h))}{h}\]
+        \[+\lim_{h\to0}\frac{g_1(y_1(x_1),y_2(x_1+h))-g_1(y_1(x_1),y_2(x_1))}{h}\]
+        \(\varDelta y_1=y_1(x_1+h)-y_1(x_1)\)、\(\varDelta y_2=y_2(x_1+h)-y_2(x_1)\)とします。
+        \[=\lim_{h\to0}\frac{g_1(y_1(x_1)+\varDelta y_1,y_2(x_1+h))-g_1(y_1(x_1),y_2(x_1+h))}{\varDelta y_1}\frac{\varDelta y_1}{h}\]
+        \[+\lim_{h\to0}\frac{g_1(y_1(x_1),y_2(x_1)+\varDelta y_2)-g_1(y_1(x_1),y_2(x_1))}{\varDelta y_2}\frac{\varDelta y_2}{h}\]
+        以上より
+        \[\frac{\partial g_1}{\partial x_1}=\frac{\partial g_1}{\partial y_1}\frac{\partial y_1}{\partial x_1}+\frac{\partial g_1}{\partial y_2}\frac{\partial y_2}{\partial x_1}=\sum_{i=1}^2\frac{\partial g_1}{\partial y_i}\frac{\partial y_i}{\partial x_1}\]
+        同様にして、\(x_2\)の偏微分は、
+        \[\frac{\partial g_1}{\partial x_2}=\frac{\partial g_1}{\partial y_1}\frac{\partial y_1}{\partial x_2}+\frac{\partial g_1}{\partial y_2}\frac{\partial y_2}{\partial x_2}=\sum_{i=1}^2\frac{\partial g_1}{\partial y_i}\frac{\partial y_i}{\partial x_2}\]
+        \(g_2\)についても同様なので、
+        \[\frac{\partial g_\mu}{\partial x_\nu}=\sum_{i=1}^2\frac{\partial g_\mu}{\partial y_i}\frac{\partial y_i}{\partial x_\nu}\]
+        こう見ると合成関数\(f(x\circ t)\)の微分\(\frac{df(x(t))}{dt}=\frac{df}{dx}\frac{dx}{dt}\)にそっくりです。特に\(y_i(x_1,x_2)\)が\(x_2\)によって値が変わらない場合1変数の写像なので、\(\frac{\partial y_i}{\partial x_1}=\frac{dy_1}{dx_1}\)、\(\frac{\partial y_i}{\partial x_2}=0\)となりチェーンルールは
+        \[\frac{d g_\mu(y_1(x),y_2(x))}{d x}=\sum_{i=1}^2\frac{\partial g_\mu}{\partial y_i}\frac{d y_i}{d x}\]
+        このように表されます。\(g_\mu\)は、\(x\)のみを変数とする関数と見れるので偏微分ではなく普通の微分を使っています。\(y_1,y_2\)に関しては２つとも定めないと、\(g_\mu\)が定まらない為、どちらの変数に依る微分なのかを区別する意味で偏微分が使われます。
     </div>
-    <h2>ベクトル空間\(V^2\)</h2>
+    <h2>ベクトル場の線積分</h2>
+    <img src="image06.png" width="300px">
     <div>
-        　2つの実数の組\(\boldsymbol{a}=(a_1,a_2)\)を考えます。この２つの実数について、加法、スカラー倍
-        \[(a_1,a_2)+(b_1,b_2)=(a_1+b_1,a_2+b_2),\quad (a_1,a_2,b_1,b_2\in\mathbb{R})\]
-        \[k(a_1,a_2)=(ka_1,ka_2),\quad (k\in\mathbb{R})\]
-        が定義できる場合、２つの実数の組\(\boldsymbol{a}\)をベクトルといいます。更にすべてのベクトルの集合をベクトル空間\(V^2\)といいます。(2次元)ベクトル空間\(V^2\)の任意の元(要素)\(\boldsymbol{a}\)が2つのベクトル\(\boldsymbol{v}_1,\boldsymbol{v}_2\)を用いて、
-        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2,\quad(C_1,C_2\in\mathbb{R})\]
-        と表せるとき、\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)をベクトル空間\(V\)の基底といいます。このように定数倍して足し合わせたものを線形結合などと呼びます。
+        　ある実数\(t\in[0,1]\)について、\(C^1\)級写像\(\boldsymbol{r}:t\mapsto(x(t),y(t))\)を用いて、\([0,1]\)上のすべての点を\(\mathbb{R}^2\)上に写したものを曲線\(C\)ということにします。特に、\(\boldsymbol{r}(0)=(x(0),y(0))\)を始点、\(\boldsymbol{r}(1)=(x(1),y(1))\)を終点といいます。\(\varDelta t=\frac{1}{n}\)として\(C\)上のベクトル場\(\boldsymbol{f}:\boldsymbol{r}(t)\mapsto\boldsymbol{f}(\boldsymbol{r})\)の積分を
+        \[\int_C\boldsymbol{f}(\boldsymbol{r})\cdot d\boldsymbol{r}=\lim_{n\to\infty}\sum_{k=0}^{n-1}\boldsymbol{f}(\boldsymbol{r}(k\varDelta t))\cdot (\boldsymbol{r}((k+1)\varDelta t)-\boldsymbol{r}(k\varDelta t))\]
+        このように定義します。\(\boldsymbol{r}_k=\boldsymbol{r}(k\varDelta t)\)、線素ベクトルを\(\varDelta\boldsymbol{r}_k=\boldsymbol{r}((k+1)\varDelta t)-\boldsymbol{r}(k\varDelta t)\)とすれば、
+        \[\int_C\boldsymbol{f}(\boldsymbol{r})\cdot d\boldsymbol{r}=\lim_{n\to\infty}\sum_{k=0}^{n-1}\boldsymbol{f}(\boldsymbol{r}_{k})\cdot\varDelta \boldsymbol{r}_k\]
+        線積分は、曲線\(C\)を細かい線分にしたベクトルとベクトル場の内積の総和であるといえます。また線積分は、変数\(t\)の積分とすることもできます。線積分の内積の部分を計算します。\(t_k=k\varDelta t,\ t_{k+1}=(k+1)\varDelta t=t_k+\varDelta t\)として
+        \[\boldsymbol{f}(\boldsymbol{r}(t_{k}))\cdot (\boldsymbol{r}(t_{k+1})-\boldsymbol{r}(t_{k}))\]
+        \[=f_x(\boldsymbol{r}(t_{k}))\frac{x(t_{k}+\varDelta t)-x(t_{k})}{\varDelta t}\varDelta t+f_y(\boldsymbol{r}(t_{k}))\frac{y(t_{k}+\varDelta t)-y(t_{k})}{\varDelta t}\varDelta t\]
+        表記がごちゃついていますので、\(n\to\infty\)の極限を取るので、\(\varDelta t=\frac{1}{n}\to0\)の極限を最終的に取りますので、先にずるをして微分として表記します。いろいろな変数が出てきますが、\(t\)だけを変数とする関数
+        \[g(t)=f_x(\boldsymbol{r}(t))\frac{dx}{dt}(t)+f_y(\boldsymbol{r}(t))\frac{dy}{dt}(t)\]
+        を用いて、
+        \[\int_C\boldsymbol{f}(\boldsymbol{r})\cdot d\boldsymbol{r}=\lim_{n\to\infty}\sum_{k=0}^{n-1}g(t_k)\varDelta t_k=\int_0^1g(t)dt\]
+        ベクトル場の線積分は\(t\)のただの積分となります。記号節約のため\(t\in[0,1]\)としていましたが、一般に
+        \[\int_C\boldsymbol{f}(\boldsymbol{r})\cdot d\boldsymbol{r}=\int_{t_0}^{t_1}\left(f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\right)dt\]
+        このように表記されます。
     </div>
-    <div>例１\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}=\{(1,1),(0,-1)\}\)は2次元ベクトル空間の基底となります。</div>
+    <h2>ナブラ演算子\(\nabla\)</h2>
     <div>
-        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2\]
-        \[(a_1,a_2)=(C_1,C_1)+(0,-C_2)=(C_1,C_1-C_2)\]
-        \(C_1=a_1,C_2=a_1-a_2\)とすれば任意のベクトル\(\boldsymbol{a}\)を基底\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)の線形結合で表すことができます。
+        ナブラ演算子\(\nabla\)を
+        \[\nabla=\left(\frac{\partial}{\partial x},\frac{\partial}{\partial y}\right)\]
+        によって定義します。\(\nabla\)は\(C^1\)級スカラー場\(\phi\)に右から作用してベクトル場を作ることができる演算子です。
+        \[\nabla\phi=\left(\frac{\partial\phi}{\partial x},\frac{\partial\phi}{\partial y}\right)\in\mathbb{R}^2\]
+        \(\nabla\phi\neq\phi\nabla\)なので注意しましょう。\(\nabla\)はすぐ左のスカラー場に作用します。\(C^1\)級ベクトル場\(\boldsymbol{A}\)には右から内積で作用してスカラー場を作ることができます。
+        \[\nabla\cdot\boldsymbol{A}=\frac{\partial A_x}{\partial x}+\frac{\partial A_y}{\partial y}\in\mathbb{R}\]
+        ベクトルには外積というものがあって、\(\nabla\times\boldsymbol{A}\)によって新たなベクトル場を作ることができますが、<a href="https://jan122224.github.io/math/thrdim/index.html">3次元ユークリッド空間\(\mathbb{R}^3\)</a>に解説を別で作ります。
     </div>
-    <div>例　\(\{\boldsymbol{v}_1,\boldsymbol{v}_2\}=\{(1,2),(2,4)\}\)は2次元ベクトル空間の基底となりません。</div>
+    <h2>ベクトル場\(\nabla\phi\)の線積分</h2>
     <div>
-        \[\boldsymbol{a}=C_1\boldsymbol{v}_1+C_2\boldsymbol{v}_2\]
-        \[(a_1,a_2)=(C_1,2C_1)+(2C_2,4C_2)=(C_1-2C_2,2(C_1-2C_2))\]
-        \(\boldsymbol{a}=(1,0)\)のようなベクトルは、
-        \[\begin{cases}1=C_1-C_2\\
-        0=2(C_1-C_2)\end{cases}\]
-        を満たす\(C_1,C_2\)が必要であり、そのような\(C_1,C_2\)はありません。ユークリッド空間を導入すると、ベクトルが空間上の矢印となり、矢印が重なっていると基底にならない、矢印が重なっていなければ基底になるという様に視覚的にわかるようになります。特に
-        \[\boldsymbol{e}_1=(1,0),\boldsymbol{e}_2=(0,1)\]
-        を正規直交基底といいます。
-    </div>
-    <h2>内積</h2>
-    <div>
-        　ベクトル\(\boldsymbol{a}=a_1\boldsymbol{e}_1+a_2\boldsymbol{e}_2,\boldsymbol{b}=b_1\boldsymbol{e}_1+b_2\boldsymbol{e}_2\)について、
-        \[\boldsymbol{a}\cdot\boldsymbol{b}=\sum_{i=1}^2a_ib_i=a_1b_1+a_2b_2\]
-        により定義します。内積の計算結果は実数になります。
-    </div>
-    <h2>2次元ユークリッド空間\(\mathbb{R}^2\)</h2>
-    <div>
-        　内積を備えた2次元ベクトル空間\(V^2\)を2次元ユークリッド空間\(\mathbb{R}^2\)とします。ベクトル空間に内積を定義することで、距離や角度という概念を考えることができるようになります。
-    </div>
-    <img src="image02.png" width="300px">
-    <div>
-        　ベクトル\(\boldsymbol{a}\)の大きさを\(|\boldsymbol{a}|=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}=\sqrt{a_1^2+a_2^2}\)により定義します。ここで、\(|\boldsymbol{b}-\boldsymbol{a}|^2\)を内積の定義に従って計算していきます。
-        \[|\boldsymbol{b}-\boldsymbol{a}|^2=(b_1-a_1,b_2-a_2)\cdot(b_1-a_1,b_2-a_2)\]
-        \[=(b_1-a_1)^2+(b_2-a_2)^2\]
-        \[=a^2_1+a_2^2-2(a_1b_1+a_2b_2)+b_1^2+b_2^2\]
-        \[|\boldsymbol{b}-\boldsymbol{a}|^2=|\boldsymbol{a}|^2-2\boldsymbol{a}\cdot\boldsymbol{b}+|\boldsymbol{b}|^2\]
-        ここで余弦定理よりベクトル\(\boldsymbol{a},\boldsymbol{b}\)の間のなす角を\(\theta\in[0,\pi]\)とすれば余弦定理より、
-        \[|\boldsymbol{b}-\boldsymbol{a}|^2=|\boldsymbol{a}|^2-2|\boldsymbol{a}||\boldsymbol{b}|\cos\theta+|\boldsymbol{b}|^2\]
-        この２つの式を比較して、余弦定理の幾何学的な表現
-        \[\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}||\boldsymbol{b}|\cos\theta\]
-        を得ます。
-    </div>
-    <div>例　\(\boldsymbol{a}=(2,6)\)と正規直交基底</div>
-    <div>
-        正規直交基底\(\boldsymbol{e}_1=(0,1),\boldsymbol{e}_2=(1,0)\)のなす角\(\theta\)は、
-        \[\cos\theta=\frac{\boldsymbol{e}_1\cdot\boldsymbol{e}_2}{|\boldsymbol{e}_1||\boldsymbol{e}_2|}=\frac{0+0}{1\cdot 1}=0\Rightarrow\theta=\frac{\pi}{2}\]
-        \(\boldsymbol{e}_1\)と\(\boldsymbol{e}_2\)のなす角は直角であり直交基底という名はこれが由来となっていると思われます。\(\boldsymbol{a}=(2,6)\)は、\(x\)軸正の方向に\(2\)、\(y\)軸正の方向に\(6\)進んだベクトルであり、正規直交基底を用いて、
-        \[\boldsymbol{a}=(2,6)=2\boldsymbol{e}_1+6\boldsymbol{e}_2\]
-        となります。
+        \(C^1\)級のスカラー場\(\phi:\mathbb{R}^2\to\mathbb{R}\)について、積分
+        \[\int_C\nabla\phi(\boldsymbol{r})\cdot d\boldsymbol{r}=\int_C\left(\frac{\partial\phi}{\partial x},\frac{\partial\phi}{\partial y}\right)\cdot d\boldsymbol{r}\]
+        を考えます。線積分の定義より、
+        \[\int_C\nabla\phi(\boldsymbol{r})\cdot d\boldsymbol{r}=\int_{t_0}^{t_1}\left(\frac{\partial\phi(\boldsymbol{r})}{\partial x}\frac{dx}{dt}+\frac{\partial\phi(\boldsymbol{r})}{\partial y}\frac{dy}{dt}\right)dt\]
+        スカラー場\(\phi\)を\(\phi(\boldsymbol{r}\circ t)\)の合成写像と見ることで、チェーンルールより、
+        \[=\int_{t_0}^{t_1}\frac{d\phi(\boldsymbol{r}(t))}{dt}dt\]
+        微分積分学の基本定理より、
+        \[\int_{t_0}^{t_1}\frac{d\phi(\boldsymbol{r}(t_0))}{dt}dt=\phi(\boldsymbol{r}(t_1))-\phi(\boldsymbol{r}(t_0))\]
+        \(\nabla\phi\)の線積分は経路に依らず、始点\(\boldsymbol{r}(t_0)\)と終点\(\boldsymbol{r}(t_1)\)のみで決まります。
     </div>
 </body>
 </html>
