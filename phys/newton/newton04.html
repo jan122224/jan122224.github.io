@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/index.html">ニュートン力学</a>＞力学的エネルギー保存則
+    </div>
+    <h2>仕事\(W\)</h2>
+    <div>
+        　ある物体が経路\(C\)を移動したとしましょう。物体にはたらく力\(\boldsymbol{F}(\boldsymbol{r},t)\)がした仕事\(W\)を
+        \[W=\int_C\boldsymbol{F}(\boldsymbol{r},t)\cdot d\boldsymbol{r}\]
+        <a href="https://jan122224.github.io/math/twodim/twodim03.html">線積分</a>によって定義します。時間\(t\)をパラメータとしている場合、
+        \[W=\int_{t_0}^{t_1}\boldsymbol{F}(\boldsymbol{r},t)\cdot \boldsymbol{v}dt\]
+        時間の積分にすることもできます。
+    </div>
+    <canvas id="canvas1"></canvas>
+    <div>
+        　復元力\(F=-kx\)を例にとると、\(x=A\)から\(x=0\)まで移動したとき復元力がした仕事を計算してみます。復元力と物体の移動経路の線素ベクトル\(d\boldsymbol{r}\)は常に同じ向きなので内積は、\(\boldsymbol{F}\cdot d\boldsymbol{r}=Fdx\)となり、
+        \[W=\int_{A}^{0}(-kx)dx=\int_{A}^{0}d\left(-\frac{kx^2}{2}\right)=\frac{kA^2}{2}\]
+        仕事を扱うメリットとしては、どんなに力を加えても物体が動かなければ０です。実際に力がはたらいた物体が動いたときのみ仕事とみなされます。またベクトルは向きと大きさを持つ量であるのに対して仕事はスカラーなので扱いやすいです。仕事の単位はジュール\(\mathrm{J}\)であり、運動、ポテンシャル、熱、摩擦、電気、磁気、光などさまざまな現象を\(\mathrm{J}\)の単位を持つエネルギーとして扱えます。運動から位置のポテンシャル、摩擦から熱など、力学の世界ではエネルギーは保存され別の量に移り変わります。
+    </div>
+    <div>例１　系の熱エネルギー=内部エネルギー＋系がする仕事</div>
+    <div>例２　運動エネルギーの差=摩擦による損失</div>
+    <div>
+        　エネルギーを使うことで２乗に比例とか、指数関数的に増加とかではなく和や差など簡単な関係で記述できることが多いです。
+    </div>
+    <h2>保存力</h2>
+    <div>
+        　ナブラ演算子
+        \[\nabla=\left(\frac{\partial}{\partial x},\frac{\partial}{\partial y},\frac{\partial}{\partial z}\right)\]
+        と\(C^1\)級のスカラー場\(U:\mathbb{R}^3\to\mathbb{R}\)を用いて
+        \[\boldsymbol{F}(\boldsymbol{r})=-\nabla U(\boldsymbol{r})=-\left(\frac{\partial U}{\partial x},\frac{\partial U}{\partial y},\frac{\partial U}{\partial z}\right)\]
+        と表せる力を保存力といいます。特にスカラー場\(U\)をポテンシャルエネルギーといいます。いくつか例を見てみましょう。ポテンシャルエネルギーが
+        \[U(\boldsymbol{r})=\frac{1}{2}kx^2\]
+        ならば復元力
+        \[\boldsymbol{F}=-\left(kx,0,0\right)\]
+        になります。\(k\)を定数、\(|\boldsymbol{r}|=\sqrt{x^2+y^2+z^2}=r\)としてポテンシャルエネルギー
+        \[U=\frac{k}{r}\]
+        による保存力を計算してみます。\(\frac{1}{r}=(r^2)^{-\frac{1}{2}}\)を\(r^2\)の関数、さらに\(r^2=x^2+y^2+z^2\)は\(x\)の関数という合成関数と見ることでチェーンルールが使えます。
+        \[\frac{\partial U}{\partial x}=k\frac{\partial (r^2)^{-\frac{1}{2}}}{\partial r^2}\frac{\partial (x^2+y^2+z^2)}{\partial x}=-\frac{k}{2}(r^2)^{-\frac{3}{2}}\cdot2x\]
+        \[-\frac{\partial U}{\partial x}=\frac{kx}{r^3}\]
+        他の成分も同様にして
+        \[\boldsymbol{F}=-\nabla U=\left(\frac{kx}{r^3},\frac{ky}{r^3},\frac{kz}{r^3}\right)=\frac{k}{r^2}\frac{(x,y,z)}{r}\]
+        単位ベクトル\(\boldsymbol{e}_r=\frac{\boldsymbol{r}}{r}=\frac{(x,y,z)}{r}\)とすれば、
+        \[\boldsymbol{F}=-\nabla U=\frac{k}{r^2}\boldsymbol{e}_r\]
+        となります。２乗に反比例する力は、万有引力やクーロン力などがあります。
+    </div>
+    <h2>力学的エネルギーの存則</h2>
+    <div>
+        　保存力はとても良い性質があります。保存力がはたらく物体がある経路\(C\)で移動したとしましょう。保存力が物体にする仕事は、
+        \[W=\int_{C}\boldsymbol{F}\cdot d\boldsymbol{r}=-\int_{C}\left(\frac{\partial U}{\partial x},\frac{\partial U}{\partial y},\frac{\partial U}{\partial z}\right)\cdot d\boldsymbol{r}\]
+        線積分で与えられます。時間\(t\)を用いて始点を\(\boldsymbol{r}(t_0)\)終点を\(\boldsymbol{r}(t_1)\)と表すことにすれば、
+        \[W=-\int_{t_0}^{t_1}\left(\frac{\partial U}{\partial x}\frac{dx}{dt}+\frac{\partial U}{\partial y}\frac{dy}{dt}+\frac{\partial U}{\partial z}\frac{dz}{dt}\right)dt\]
+        スカラー場\(U:\boldsymbol{r}\mapsto U(\boldsymbol{r})\)と経路\(C\)を時間から経路上の点を対応させる写像とみなすことで\(C:t\mapsto\boldsymbol{r}\)ポテンシャルエネルギーは時間から、経路上の点、ポテンシャルエネルギーの値を決める合成写像となるので、チェーンルールにより、
+        \[W=-\int_{t_0}^{t_1}\frac{dU(\boldsymbol{r}(t))}{dt}dt\]
+        微分積分学の基本定理より
+        \[W=U(\boldsymbol{r}\circ t_0)-U(\boldsymbol{r}\circ t_1)\]
+        仕事はポテンシャルエネルギーの差(始め-後)によって表すことができます。の運動方程式
+        \[m\frac{d\boldsymbol{v}}{dt}=\boldsymbol{F}\]
+        より仕事の別の表現を見ていきます。
+        \[W=\int_{C}\boldsymbol{F}\cdot d\boldsymbol{r}=m\int_{C}\frac{d\boldsymbol{v}}{dt}\cdot d\boldsymbol{r}\]
+        \[=m\int_{t_0}^{t_1}\left(\frac{dv_x}{dt}v_x+\frac{dv_y}{dt}v_y+\frac{dv_z}{dt}v_z\right)dt\]
+        ライプニッツ則(積の微分)、チェーンルールどちらでもよいですが、
+        \[\frac{d}{dt}\frac{v_x^2}{2}=\frac{1}{2}\frac{dv_x}{dt}v_x+\frac{1}{2}v_x\frac{dv_x}{dt}=\frac{dv_x}{dt}v_x\]
+        が成り立つので、他の成分も同様にして
+        \[W=m\int_{t_0}^{t_1}\left(\frac{d}{dt}\left(\frac{v_x^2}{2}\right)+\frac{d}{dt}\left(\frac{v_y^2}{2}\right)+\frac{d}{dt}\left(\frac{v_z^2}{2}\right)\right)dt\]
+        \(v(t)=|\boldsymbol{v}(t)|=v_x^2(t)+v_y^2(t)+v_z^2(t)\)とすることで、
+        \[W=\int_{t_0}^{t_1}\frac{d}{dt}\left(\frac{1}{2}mv^2(t)\right)dt\]
+        微分積分学の基本定理より、
+        \[W=\frac{1}{2}mv^2(t_1)-\frac{1}{2}mv^2(t_0)\]
+        運動エネルギーを\(K=\frac{1}{2}mv^2\)とすれば、仕事\(W\)も運動エネルギーの差(後-始め)によって表すことができます。以上の結果から
+        \[W=\frac{1}{2}mv^2(t_1)-\frac{1}{2}mv^2(t_0)=U(\boldsymbol{r}\circ t_0)-U(\boldsymbol{r}\circ t_1)\]
+        力学的エネルギー\(E\)を運動エネルギー\(K\)とポテンシャルエネルギー\(U\)の和で表すことにすれば、
+        \[E=\frac{1}{2}mv^2(t_0)+U(\boldsymbol{r}\circ t_0)=\frac{1}{2}mv^2(t_1)+U(\boldsymbol{r}\circ t_1)\]
+        経路の終点\(\boldsymbol{r}(t_1)\)を任意の時間\(t\in[t_0,t_1]\)にして同様の計算をすれば、
+        \[\frac{1}{2}mv^2(t_0)+U(\boldsymbol{r}\circ t_0)=E=\frac{1}{2}mv^2(t)+U(\boldsymbol{r}\circ t)\]
+        任意の時間でも力学的エネルギーが時間に依らず一定であることが分かります。
+    </div>
+    <script>
+        let arrow = (leng, x, y, theta) => {
+            cn.save();
+            cn.translate(x, y);
+            cn.rotate(theta);
+            
+            cn.beginPath();
+            cn.moveTo(5, 0);
+            cn.lineTo(5, leng);
+            cn.closePath();
+            cn.stroke();
+            
+            cn.beginPath();
+            cn.moveTo(5, 10 + leng);
+            cn.lineTo(0, leng);
+            cn.lineTo(10, leng);
+            cn.fill();
+            cn.restore();
+        };
+
+        let width = 300;
+        let height = 200;
+        let Xcentr = width/2;
+        let Ycenter = height/2;
+        let x = 0;
+        let dt = 50/1000;
+        let t = 0;
+        let sec =0;
+        let v = 0;
+        let omega = 2*Math.PI/5;
+        let canvas1 = document.getElementById("canvas1");
+        let cn = canvas1.getContext("2d");
+            canvas1.width = width;
+            canvas1.height = height;
+
+        let draw = () =>{
+            t = t+ dt
+            x = 100*Math.cos(omega*t);
+            cn.clearRect(0,0,width,height);
+
+            //物体
+            cn.beginPath();
+            cn.arc(Xcentr + x,Ycenter,10,2*Math.PI,0);
+            cn.fill();
+            //地面
+            cn.beginPath();
+            cn.moveTo(Xcentr-100,Ycenter+10);
+            cn.lineTo(Xcentr+100,Ycenter+10);
+            cn.stroke();
+            //文字
+            cn.font = "15px 'Alial'";
+            cn.fillText("O", Xcentr, Ycenter+30);
+            cn.fillText("A", Xcentr+100, Ycenter+30);
+            cn.fillText("-A", Xcentr-100, Ycenter+30);
+            cn.fillText("F=-kx",Xcentr + x/2, Ycenter-20);
+            //tを四捨五入
+            sec = t.toString().substring(0,3);
+            cn.fillText(sec,10,20);
+            //ベクトル
+            if (Math.sign(x) > 0){
+                arrow(x/2,Xcentr + x, Ycenter - 5,Math.PI/2);
+            } else {
+                arrow(-x/2,Xcentr + x, Ycenter + 5,-Math.PI/2);
+            };
+            
+                
+            if (t > 2) {
+                t = 0;
+            };
+        };
+        setInterval(draw, 50);
+    </script>
+</body>
+</html>
