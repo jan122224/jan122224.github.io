@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/newton/index.html">ニュートン力学</a>＞ケプラーの第1法則
+    </div>
+    <h2>惑星の軌道</h2>
+    <div>
+        　太陽(質量を\(M\))を原点に置き、惑星(質量\(m\))の軌道を極座標で計算してみます。力学的エネルギー保存則、角運動量保存則より
+        \[\frac{1}{2}m(\dot r^2+r^2\dot\theta^2)-G\frac{Mm}{r}=E\tag{1}\]
+        \[L=mr^2\dot\theta\tag{2}\]
+        (1)、(2)から、\(\dot\theta\)を消去します。
+        \[\frac{1}{2}m\left(\dot r^2+\frac{L^2}{m^2r^2}\right)-G\frac{Mm}{r}=E\]
+        \(\frac{E}{m}=E_m,\frac{L}{m}=L_m\)とします。
+        \[\dot r^2=2E_m+\frac{2GM}{r}-\frac{L_m^2}{r^2}\]
+        ここで惑星の軌跡を表す極座標の座標変数は時間をパラメータとしています。\(\boldsymbol{r}=(r(t),\theta(t))\)
+        角運動量保存則より、
+        \[\frac{d\theta}{dt}=\frac{L_m}{r^2}\]
+        \(r^2\gt0\)かつ\(L_m\)は定数なので、\(\dot\theta\)は常に正もしくは常に負となります。関数\(\theta(t)\)は単調増加または単調減少となる為、逆関数\(t(\theta)\)が存在するします。\(r(t(\theta))\)のように合成関数を取り、\(r\)を\(\theta\)のみで表すことができます。これを\(r(\theta)\)と書き直します。合成関数\(r(\theta(t))\)の微分より、
+        \[\dot r=\frac{dr}{d\theta}\frac{d\theta}{dt}=\frac{L_m}{r^2}\frac{dr}{d\theta}\]
+        さらに\(\frac{d}{d\theta}\frac{1}{r}=-\frac{1}{r^2}\frac{dr}{d\theta}\)より、
+        \[\dot r=L_m\frac{d}{d\theta}\frac{1}{r}\]
+        これをもとの微分方程式に戻すと、
+        \[\left(\frac{d}{d\theta}\frac{1}{r}\right)^2=\frac{2E_m}{L_m^2}+\frac{2GM}{L_m^2r}-\frac{1}{r^2}\]
+        \[=\frac{2E_m}{L_m^2}+\frac{G^2M^2}{L_m^4}-\left(\frac{GM}{L_m^2}-\frac{1}{r}\right)^2\]
+        となります。定数が多いので、\(A=\frac{L_m^2}{GM},\ e=\sqrt{1+\frac{2E_mL_m^2}{G^4M^4}}\)とすることで、
+        \[\left(\frac{d}{d\theta}\frac{1}{r}\right)^2=\frac{e^2}{A^2}-\left(\frac{1}{A}-\frac{1}{r}\right)^2\]
+        ここで、定数\(l\)と三角関数の公式\(l^2-l^2\cos^2\xi=l^2\sin^2\xi\)、\(\frac{d}{d\xi}l\cos\xi=-l\sin\xi\)などを頼りに、
+        \[\left(\frac{dl\cos\xi}{d\xi}\right)^2=l^2-l^2\cos^2\xi\]
+        が成立するので、微分方程式の解は、
+        \[\frac{1}{r}=\frac{e}{A}\cos(\theta+C)+\frac{1}{A}\]
+        という形を取りそうだなと思います。微分方程式に代入してみると、
+        \[左辺=\left(\frac{d}{d\theta}\frac{1}{r}\right)^2=\left(\frac{e}{A}\sin(\theta+C)\right)^2=\frac{e^2}{A^2}-\left(\frac{e}{A}\cos(\theta+C)\right)^2\]
+        \[右辺=\frac{e^2}{A^2}-\left(\frac{1}{A}-\frac{1}{r}\right)^2=\frac{e^2}{A^2}-\left(\frac{e}{A}\cos(\theta+C)\right)^2\]
+        ばっちりでしたね。\(t=0\)で\(\theta=0\)と初期条件を与えれば、
+        \[r=\frac{A}{1+e\cos\theta}\]
+    </div>
+    <canvas id="canvas1"></canvas>
+    <div>
+        楕円の方程式の極座標表示が得られます。\(e\)は離心率という値で、離心率の値によって軌跡の名前が以下のようになっています。
+        \[e=0\Rightarrow円\]
+        \[0\lt e\lt 1\Rightarrow楕円\]
+        \[e=1\Rightarrow放物線\]
+        \[e=1\Rightarrow双曲線\]
+        これからは、\(0\lt e\lt 1\)つまり楕円軌道という上限で直交座標でどのように表されるかも見ていきます。\(r\cos\theta=x\)より、
+        \[r+er\cos\theta=A\Rightarrow r=A-ex\]
+        両辺を2乗します。\(r^2=x^2+y^2\)より、
+        \[x^2+y^2=(A-ex)^2\Rightarrow(1-e^2)x^2+2eAx+y^2=A^2\]
+        \[(1-e^2)\left(x+\frac{eA}{1-e^2}\right)^2+y^2=A^2+\frac{e^2A^2}{1-e^2}=\frac{A^2}{1-e^2}\]
+        ここで、長半径\(a=\frac{A}{1-e^2}\)、短半径\(b=\frac{A}{\sqrt{1-e^2}}\)、距離\(c=ea\)を定義することで、
+        \[\frac{(x+ea)^2}{a^2}+\frac{y^2}{b^2}=1\]
+        これは、円の方程式
+        \[u^2+v^2=1\]
+        を\(u\)方向に\(a\)倍\(x=au\)、\(v\)方向に\(b\)倍\(y=3v\)した図形となります。それを\(ea\)だけ平行移動しています。依って楕円の面積は、\(\pi\)の\(a\)倍の\(b\)倍で、\(\pi ab\)となります。
+    </div>
+    <img src="image08.png" width="300px">
+    <div>
+        　ケプラーの第１法則である惑星の軌道は楕円軌道であることが分かりました。太陽は原点\(O\)の位置にあるので、惑星が太陽に近いときと遠いときがありますね。
+    </div>
+    <script>
+        let arrow = (leng, x, y, theta) => {
+            cn.save();
+            cn.translate(x, y);
+            cn.rotate(theta);
+            
+            cn.beginPath();
+            cn.moveTo(5, 0);
+            cn.lineTo(5, leng);
+            cn.closePath();
+            cn.stroke();
+            
+            cn.beginPath();
+            cn.moveTo(5, 10 + leng);
+            cn.lineTo(0, leng);
+            cn.lineTo(10, leng);
+            cn.fill();
+            cn.restore();
+        };
+        let canvas1 = document.getElementById("canvas1");
+        let cn = canvas1.getContext("2d");
+        let width = 300;
+        let height = 300;
+            canvas1.width = width;
+            canvas1.height = height;
+
+        
+        let Xcentr = width/2;
+        let Ycenter = height/2;
+        let theta = 0;
+        let N = 100;
+        let dtheta = 2*Math.PI/N;
+        let e = 0;
+        let r = 0;
+        let A = 20;
+        let x = 0;
+        let x2 = 0;
+        let y = 0;
+        let y2 = 0;
+        let draw = () =>{
+            cn.clearRect(0,0,width,height);
+            //太陽
+            cn.beginPath();
+            cn.arc(Xcentr,Ycenter,5,0,2*Math.PI);
+            cn.fill();
+            //文字
+            cn.font = "15px 'Alial'";
+            cn.fillText("O", Xcentr+10, Ycenter);
+            es = e.toString().substring(0,3);
+            cn.fillText("e=" + es, Xcentr+10, Ycenter+100);
+            e = e + 0.05
+            cn.beginPath();
+                cn.moveTo(Xcentr + A/(1+e), Ycenter);
+            for (let i = 0; i < N+1; i++) {
+                r = A/(1 + e*Math.cos(i*dtheta));
+                x = r*Math.cos(i*dtheta);
+                y = r*Math.sin(i*dtheta);
+                x2 = r*Math.cos((i+1)*dtheta);
+                y2 = r*Math.sin((i+1)*dtheta);
+                cn.lineTo(Xcentr + x, Ycenter + y);    
+            };
+            cn.stroke();
+            if (e > 2) {
+                e = 0;
+            };
+        };
+        setInterval(draw,100);
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/newton/index.html">ニュートン力学</a>＞万有引力の法則、極座標
+    </div>
+    <h2>ケプラーの法則</h2>
+    <div>
+        　ニュートン力学の成功の１つとして万有引力の法則がケプラーの発見した３つの天体に関する法則を見事説明できたことがあげられます。
+        <div>・ケプラーの第１法則</div>
+        　惑星は太陽を焦点とする楕円軌道上を公転します。太陽を原点\(O\)に置いた場合、離心率を\(e\)、長半径を\(a\)、短半径を\(b\)とした場合惑星の軌跡の方程式は
+        \[\frac{(x-ea)^2}{a^2}+\frac{y^2}{b^2}=1\]
+        で与えられます。
+        <div>・ケプラーの第２法則</div>
+        　惑星の位置ベクトルを\(\boldsymbol{r}\)、速度を\(\boldsymbol{v}\)とした場合、面積速度
+        \[\boldsymbol{S}_v=\frac{1}{2}\boldsymbol{r}\times\boldsymbol{v}\]
+        は常に一定のベクトルとなります。
+        <div>ケプラーの第３法則</div>
+        公転周期\(T\)の２乗は長半径\(a\)の３乗に比例します。
+        \[T^2\propto a^3\]
+        今回は万有引力の法則からケプラーの法則を導出するところをゴールにしていきます。
+    </div>
+    <h2>万有引力の法則</h2>
+    <img src="image07.png" width="300px">
+    <div>
+        　質量\(M\)の物体を原点\(O\)に置き、位置ベクトル\(\boldsymbol{r}\)の位置にある質量\(m\)は原点からの距離\(r\)の２乗に反比例し、それぞれの質量に比例した力を受けます。
+        \[\boldsymbol{F}=-G\frac{Mm}{r^2}\boldsymbol{e}_r\]
+        こちらを万有引力の法則といいます。ただし\(\boldsymbol{e}_r\)は\(\boldsymbol{r}\)方向の単位ベクトルです。\(G\)は万有引力定数と呼ばれwikiによると\(G\simeq 6.674\times10^{-11}\ \mathrm{m^3\ kg^{-1}\ s^{-2}}\)くらいの定数です。万有引力は相互作用である為、もちろん質量\(M\)の物体も質量\(m\)の物体の方向に同様の引力を受けます。マイナスがついているのは\(\boldsymbol{e}_r\)とは逆向きの力だからです。\(M\)を原点に置かない場合一般に物体\(1,2\)について、物体\(2\)にはたらく万有引力は
+        \[\boldsymbol{F}_{2}=-G\frac{m_1m_2}{|\boldsymbol{r}_2-\boldsymbol{r}_1|^2}\frac{\boldsymbol{r}_2-\boldsymbol{r}_1}{|\boldsymbol{r}_2-\boldsymbol{r}_1|}\]
+        となります。ちなみに万有引力は<a href="https://jan122224.github.io/phys/newton/newton04.html">保存力</a>です。2乗に反比例する力なので、(参照ページの距離に反比例するポテンシャルより)ポテンシャルエネルギーを
+        \[U=-G\frac{Mm}{r}\]
+        と定義すれば、
+        \[-\nabla U=-G\frac{Mm}{r^2}\boldsymbol{e}_r\]
+        万有引力の法則が得られますね。
+    </div>
+    <h2>極座標の位置、速度、加速度</h2>
+    <img src="image06.png" width="300px">
+    <div>
+        　万有引力は中心に向かう力つまり向心力である為、角運動量保存則が成り立ちます。角運動量\(\boldsymbol{L}\)は定ベクトルであるため、一度\(\boldsymbol{L}\)と\(z\)軸が平行になるように座標を選べば常に惑星の軌道は\(xy\)平面に収めることができます。向心力を扱う都合で、極座標というものを導入します。
+        \[\boldsymbol{r}=(r\cos\theta,r\sin\theta)\]
+        となる新たな座標系です。\(xy\)直交座標では、\(p\in\mathbb{R}^2\)と\(x,y\)が全単射(1対1の対応)になっていましたが、例えば、\((x,y)=(2,0)\)で与えられる点が\((2\cos0,2\sin0)\)であったり、\((2\cos4\pi,2\sin4\pi)\)でも同様の点を表すため全単射でないです。特に\(r=0\)つまり原点では、\(\theta\)は任意になるので注意が必要な座標系です。幸いにも\(r=0\)は太陽と惑星が衝突してしまうので、ニュートン力学では考えなくていいです。極座標の基底ベクトルを
+        \[\boldsymbol{e}_r(\boldsymbol{r})=(\cos\theta,\sin\theta),\ \boldsymbol{e}_\theta(\boldsymbol{r})=(-r\sin\theta,r\cos\theta)\]
+        によって定めます。
+        \[\boldsymbol{e}_r\cdot\boldsymbol{e}_\theta=-r\cos\theta\sin\theta+r\cos\theta\sin\theta=0\]
+        なので直交している基底であることが分かります。基底ベクトルの大きさは、\(|\boldsymbol{e}_r|=1,|\boldsymbol{e}_\theta|=r\)です。極座標の基底ベクトルは一定ではなく、ベクトル場いなっていることに注意します。位置ベクトルを極座標の基底を用いて表します。
+        \[\boldsymbol{r}=(r\cos\theta,r\sin\theta)=r\boldsymbol{e}_r\]
+        となります。更に時間微分を\(\frac{dr}{dt}=\dot{r}\)と表すことにして、速度を計算します。
+        \[\frac{d\boldsymbol{r}}{dt}=(\dot{r}\cos\theta-r\dot{\theta}\sin\theta,\dot{r}\sin\theta+r\dot{\theta}\cos\theta)\]
+        \[=\dot{r}(\cos\theta,\sin\theta)+\dot{\theta}(-r\sin\theta,r\cos\theta)\]
+        \[\frac{d\boldsymbol{r}}{dt}=\dot{r}\boldsymbol{e}_r+\dot{\theta}\boldsymbol{e}_\theta\]
+        次に加速度を求めます。
+        \[\frac{d^2\boldsymbol{r}}{dt^2}=(\ddot{r}\cos\theta-2\dot{r}\dot{\theta}\sin\theta-r\ddot{\theta}\sin\theta-r\dot{\theta}^2\cos\theta,\]
+        \[\ddot{r}\sin\theta+2\dot{r}\dot{\theta}\cos\theta+r\ddot{\theta}\cos\theta-r\dot{\theta}^2\sin\theta)\]
+        \[=(\ddot{r}-r\dot{\theta}^2)\boldsymbol{e}_r+\left(\frac{2\dot{r}\dot{\theta}}{r}+\ddot{\theta}\right)\boldsymbol{e}_\theta\]
+        \[\frac{d^2\boldsymbol{r}}{dt^2}=(\ddot{r}-r\dot{\theta}^2)\boldsymbol{e}_r+\frac{1}{r^2}\frac{d(r^2\dot{\theta})}{dt}\boldsymbol{e}_\theta\]
+    </div>
+    <h2>力学的エネルギー(極座標)</h2>
+    <div>
+        　速度が極座標では、
+        \[\boldsymbol{v}=\dot r\boldsymbol{e}_r+\dot\theta\boldsymbol{e}_\theta\]
+        と表されます。\(\boldsymbol{e}_r\cdot\boldsymbol{e}_r=1,\boldsymbol{e}_r\cdot\boldsymbol{e}_\theta=0,\boldsymbol{e}_\theta\cdot\boldsymbol{e}_\theta=r^2\)に注意して、
+        \[\boldsymbol{v}\cdot\boldsymbol{v}=
+        \dot r^2+r^2\dot\theta^2\]
+        であるため力学的エネルギー保存則は、
+        \[\frac{1}{2}m(\dot r^2+r^2\dot\theta^2)+U=E\]
+        と極座標で表されます。
+    </div>
+    <h2>角運動量(極座標)</h2>
+    <div>
+        　\(xy\)平面上の運動では角運動量は\(z\)成分しかないので、\(|\boldsymbol{L}|=L=L_z\)となります。角運動量の\(z\)成分\(L=L_z=m(xv_y-yv_x)\)を求めてみます。
+        \[L=m(r\cos\theta(\dot r\sin\theta+r\dot\theta\cos\theta)-r\sin\theta(\dot r\cos\theta-r\dot\theta\sin\theta))\]
+        \[L=mr^2\dot\theta\]
+        こちらが極座標での角運動量となります。ちなみに極座標での運動方程式
+        \[m\frac{d^2\boldsymbol{r}}{dt^2}=m(\ddot{r}-r\dot{\theta}^2)\boldsymbol{e}_r+m\frac{1}{r^2}\frac{d(r^2\dot{\theta})}{dt}\boldsymbol{e}_\theta=\boldsymbol{F}\]
+        の力\(\boldsymbol{F}\)が向心力の場合
+        \[\boldsymbol{F}=F_r\boldsymbol{e}_r+0\boldsymbol{e}_\theta\]
+        運動方程式との比較で
+        \[m\frac{1}{r^2}\frac{d(r^2\dot{\theta})}{dt}=0\Rightarrow r^2\dot\theta=\mathrm{const.}\]
+        \(r^2\dot\theta\)が時間に依らないことが分かります。これを定数\(\frac{L}{m}\)とすることで角運動量保存則を示すこともできます。
+    </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/newton/index.html">ニュートン力学</a>＞ケプラーの第２、３法則
+    </div>
+    <h2>ケプラーの第2法則</h2>
+    <div>
+        　惑星と太陽を結ぶ線分が時刻\(t\)から\(\delta t\)の時間の間に通過する部分の面積を\(S(t;\delta t)\)と定義します。\(\delta t=1\)の時を特に面積速度\(S(t;1)\)と呼び、これが時刻\(t\)に依らず一定となります。これを面積速度一定の法則、またはケプラーの第２法則と呼びます。比較的、惑星が太陽から遠いいい時刻\(t\)と惑星が太陽から近い時間\(t\)においても、
+        \[S(t;\delta t)=S(t';\delta t)\]
+        であるため、太陽の近くでは早く惑星は移動して、太陽から遠い場合は、ゆっくり移動するということが分かりますね。
+    </div>
+    <img src="image09.png" width="300px">
+    <div>
+        　では面積\(S(t;\delta t)\)の面積を求めてみましょう。惑星の位置ベクトルを\(\boldsymbol{r}(t)\)とします。
+        十分に小さい時間間隔\(\varDelta t\)の間に面積\(S(t;\varDelta t)\)は、外積を用いて、
+        \[S(t;\varDelta t)\simeq\frac{1}{2}|\boldsymbol{r}(t)\times(\boldsymbol{r}(t+\varDelta t)-\boldsymbol{r}(t))|\]
+        だいたい図の三角形の部分の面積と一致します。
+    </div>
+    <img src="image10.png" width="300px">
+    <div>
+        \[S(t;\varDelta t)\simeq\frac{1}{2}\left|\boldsymbol{r}(t)\times\frac{\boldsymbol{r}(t+\varDelta t)-\boldsymbol{r}(t)}{\varDelta t}\right|\varDelta t\]
+        \(\varDelta t\)が十分に小さければ、\(\dot{\boldsymbol{r}}=\frac{\boldsymbol{r}(t+\varDelta t)-\boldsymbol{r}(t)}{\varDelta t}\)とみなせるので、
+        \[S(t;\varDelta t)\simeq\frac{1}{2}\left|\boldsymbol{r}(t)\times\dot{\boldsymbol{r}}(t)\right|\varDelta t\]
+        角運動量保存則より、\(\boldsymbol{L}=m\boldsymbol{r}\times\dot{\boldsymbol{r}}\)は一定のベクトルなので、
+        あとは線積分と同じ考え方で、この細長い三角形を足し合わせてその極限が積分で与えられます。
+        \[S(t;\delta t)=\int_t^{t+\delta t}\frac{|\boldsymbol{L}|}{2m}dt=\frac{|\boldsymbol{L}|}{2m}\delta t\]
+        面積\(S(t;\delta t)\)は時間\(t\)に依らず一定となります。
+    </div>
+    <h2>ケプラーの第3法則</h2>
+    <div>
+        　惑星軌道の長半径\(a\)の３乗と惑星の周期\(T\)の２乗が比例関係にあるという法則です。ケプラーの第２法則を用います。\(T\)は１周にかかる時間なので、\(S(t;T)\)は惑星の軌道である楕円の面積となります。
+        \[S(t;T)=\frac{|\boldsymbol{L}|}{2m}T=\pi ab\]
+        \[T^2=\frac{4\pi^2m^2}{|\boldsymbol{L}|^2}a^2b^2\]
+        <a href="https://jan122224.github.io/phys/newton/newton07.html">ケプラーの第１法則</a>のページで用いた記号を使います。\(\frac{|\boldsymbol{L}|}{m}=L_m,\ A=\frac{L_m^2}{GM},\ a=\frac{A}{1-e^2},\ b=\frac{A}{\sqrt{1-e^2}}\)より、
+        \[T^2=\frac{4\pi^2}{AGM}a^2\frac{A^2}{1-e^2}=\frac{4\pi^2}{GM}a^3\]
+    </div>
+</body>
+</html>

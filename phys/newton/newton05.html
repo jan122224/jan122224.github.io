@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽しい科学チャンネル</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div>
+        <a href="https://jan122224.github.io/">ホーム</a>＞<a href="https://jan122224.github.io/phys/newton/index.html">ニュートン力学</a>＞運動量保存則、角運動量保存則
+    </div>
+    <h2>運動量保存則</h2>
+    <div>
+        ２物体がある空間で、力がはたらかないそれぞれの運動量を\(\boldsymbol{p}_1,\boldsymbol{p}_2\)とします。これらの運動量の和を系の運動量といい
+        \[\boldsymbol{P}=\boldsymbol{p}_1+\boldsymbol{p}_2\]
+        となります。物体同士が衝突しない場合物体は等速直線運動をするため運動量\(\boldsymbol{p}_1,\boldsymbol{p}_2\)は一定であり、\(\boldsymbol{P}\)も一定です。
+    </div>
+    <img src="image04.png" width="300px">
+    <div>
+        　では物体の衝突が衝突する場合、全運動量\(\boldsymbol{P}\)の時間微分がどのようになるか見ていきます。
+        \[\frac{d}{dt}\boldsymbol{P}=\frac{d}{dt}\boldsymbol{p}_1+\frac{d}{dt}\boldsymbol{p}_2\]
+        運動方程式より運動量の時間微分は物体にはたらく力に等しいので物体\(i\)から物体\(j\)に加わる力を\(\boldsymbol{F}_{i\to j}\)と表すことにすれば、
+        \[\frac{d}{dt}\boldsymbol{P}=\boldsymbol{F}_{2\to1}+\boldsymbol{F}_{1\to2}=\boldsymbol{0}\]
+        作用反作用の法則により、衝突による力は逆向きで大きさが等しいので、全運動量の時間微分は\(\boldsymbol{0}\)となります。物体同士の衝突以外の力を外力と呼ぶことにすれば、外力が働かない系において全運動量\(\boldsymbol{P}=\sum\boldsymbol{p}\)は保存します。これは一般の\(n\)物体系についても同じことです。
+    </div>
+    <h2>角運動量保存則</h2>
+    <img src="image05.png" width="300px">
+    <div>
+        　常に中心に向かう力を向心力といいます。物体から原点\(O\)に向かう単位ベクトルを\(\boldsymbol{e}_r\)、スカラー場\(f(\boldsymbol{r})\)を用いて、向心力は、
+        \[\boldsymbol{F}=f(\boldsymbol{r})\boldsymbol{e}_r\]
+        このように表せます。\(\boldsymbol{e}_r=\frac{\boldsymbol{r}}{r}\)なので、スカラー場\(g(\boldsymbol{r})=\frac{f}{r}\)を用いて、向心力を\(\boldsymbol{F}=g\boldsymbol{r}\)と表すこともできます。角運動量\(\boldsymbol{L}\)を<a href="https://jan122224.github.io/math/thrdim/thrdim01.html">ベクトルの外積</a>を用いて
+        \[\boldsymbol{L}=\boldsymbol{r}\times\boldsymbol{p}\]
+        と定義します。更に角運動量の時間微分をトルク\(\boldsymbol{\tau}\)と呼びます。ベクトルの外積も<a href="https://jan122224.github.io/math/thrdim/thrdim02.html">ライプニッツ則</a>(積の微分みたいに計算できる。)が成立するので、
+        \[\boldsymbol{\tau}=\frac{d}{dt}\boldsymbol{L}=m\boldsymbol{v}\times\boldsymbol{v}+\boldsymbol{v}\times\frac{d}{dt}\boldsymbol{p}\]
+        \(\boldsymbol{v}\times\boldsymbol{v}=\boldsymbol{0}\)よりトルクは位置ベクトルと力の外積となります。
+        \[\boldsymbol{\tau}=\boldsymbol{r}\times\boldsymbol{F}\]
+        特に向心力の場合
+        \[\boldsymbol{\tau}=\boldsymbol{r}\times(g\boldsymbol{r})=g\boldsymbol{r}\times\boldsymbol{r}=\boldsymbol{0}\]
+        トルクは常に\(\boldsymbol{0}\)となります。トルクを角運動量の時間微分であることを思い出すと、向心力の場合は角運動量は時間に依らない定ベクトルということになります。
+    </div>
+</body>
+</html>
